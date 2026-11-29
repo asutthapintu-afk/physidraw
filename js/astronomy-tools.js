@@ -53,13 +53,45 @@ function csLayout(o){const W=o.w,H=o.h,R=Math.min(W*.4,H*.42),cx=W/2,cy=H*.54;co
   if(o.equator!==false&&lab){const p=pr(dec(1.05,0));s+=T(p.X-6,p.Y-10,'เส้นศูนย์สูตรฟ้า',10,'#0e7490',{a:'end'});}
   return s;}
 const centerAt=(e,cx,cy)=>{e.x=cx-e.w/2;e.y=cy-e.h/2;return e;};
-function mkCelSphere(cx,cy,o={}){return centerAt(Object.assign({id:uid(),type:'celsphere',lat:16.2,vaz:25,vel:22,alt:40,az:120,paths:true,equator:true,pole:true,star:true,meridian:true,labels:true,x:0,y:0,w:480,h:400,rot:0,op:1,label:'',lp:'bottom',ls:'text',lsz:14,lc:'#111827'},o),cx,cy);}
+function mkCelSphere(cx,cy,o={}){return centerAt(Object.assign({id:uid(),type:'celsphere',sys:'hz',ra:5.9195,dec:7.407,starName:'ดาวบีเทลจุส',ecliptic:true,lat:16.2,vaz:25,vel:22,alt:40,az:120,paths:true,equator:true,pole:true,star:true,meridian:true,labels:true,x:0,y:0,w:480,h:400,rot:0,op:1,label:'',lp:'bottom',ls:'text',lsz:14,lc:'#111827'},o),cx,cy);}
+
+/* equatorial system: X → vernal equinox (α = 0h), Y → α = 6h, Z → north celestial pole */
+function eqLayout(o){const W=o.w,H=o.h,R=Math.min(W*.4,H*.42),cx=W/2,cy=H*.52;const A=(o.vaz??25)*D2R,el=(o.vel??22)*D2R,eps=23.44*D2R;
+  const pr=v=>{const x1=v[0]*Math.cos(A)-v[1]*Math.sin(A),y1=v[0]*Math.sin(A)+v[1]*Math.cos(A),z=v[2];return {X:cx+R*x1,Y:cy-R*(z*Math.cos(el)+y1*Math.sin(el)),d:y1*Math.cos(el)-z*Math.sin(el)};};
+  const st=(c,w,dash)=>`stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}`;
+  const path=(pts,styles)=>{let out='',cur=null,d='',prev=null;const flush=()=>{if(d&&styles[cur])out+=`<path d="${d}" fill="none" ${styles[cur]}/>`;};
+    pts.forEach(v=>{const p=pr(v),k=p.d>0?'b':'f';if(k!==cur){flush();d=prev?`M${f(prev.X)},${f(prev.Y)}L${f(p.X)},${f(p.Y)}`:`M${f(p.X)},${f(p.Y)}`;cur=k;}else d+=`L${f(p.X)},${f(p.Y)}`;prev=p;});flush();return out;};
+  const circ=(fn,n=144,a0=0,a1=2*Math.PI)=>{const a=[];for(let i=0;i<=n;i++)a.push(fn(a0+(a1-a0)*i/n));return a;};
+  const fb=(c,w)=>({f:st(c,w),b:st(c,w*.8,'5 4')});const lab=o.labels!==false;let s='';
+  s+=C(cx,cy,R,'#eff6ff','#cbd5e1',1);
+  const eq=circ(t=>[Math.cos(t),Math.sin(t),0]);s+=`<path d="${eq.map((v,i)=>{const p=pr(v);return (i?'L':'M')+f(p.X)+','+f(p.Y);}).join('')}Z" fill="#cffafe" fill-opacity=".45"/>`+path(eq,fb('#0891b2',1.8));
+  if(o.ecliptic!==false){s+=path(circ(l=>[Math.cos(l),Math.sin(l)*Math.cos(eps),Math.sin(l)*Math.sin(eps)]),fb('#f59e0b',1.8));
+    [[0,'♈ วสันตวิษุวัต'],[Math.PI/2,'ครีษมายัน'],[Math.PI,'♎ ศารทวิษุวัต'],[1.5*Math.PI,'เหมายัน']].forEach(([l,t])=>{const p=pr([Math.cos(l),Math.sin(l)*Math.cos(eps),Math.sin(l)*Math.sin(eps)]);s+=C(p.X,p.Y,3.4,'#f59e0b','#fff',1)+(lab?T(p.X+6,p.Y-9,t,10,'#b45309',{a:'start',b:1}):'');});
+    if(lab){const p=pr([Math.cos(2.4),Math.sin(2.4)*Math.cos(eps),Math.sin(2.4)*Math.sin(eps)]);s+=T(p.X,p.Y-12,'สุริยวิถี (เอียง 23.44°)',10.5,'#b45309',{b:1});}}
+  for(let h=0;h<24;h+=2){const a=h*15*D2R,p=pr([Math.cos(a)*1.0,Math.sin(a),0]),q=pr([Math.cos(a)*1.07,Math.sin(a)*1.07,0]);s+=`<path d="M${f(p.X)},${f(p.Y)}L${f(q.X)},${f(q.Y)}" ${st('#0e7490',1.2)}/>`;if(lab&&h%6===0)s+=T(q.X+(q.X-cx)*.06,q.Y+(q.Y-cy)*.06,h+'h',10.5,'#0e7490',{b:1});}
+  const N=pr([0,0,1]),S=pr([0,0,-1]);s+=`<path d="M${f(S.X)},${f(S.Y)}L${f(N.X)},${f(N.Y)}" ${st('#7c3aed',1.6,'6 3')}/>`+C(N.X,N.Y,4,'#7c3aed','#fff',1.2)+C(S.X,S.Y,3,'#a78bfa')+(lab?T(N.X+8,N.Y-6,'ขั้วฟ้าเหนือ (δ = +90°)',10.5,'#6d28d9',{a:'start',b:1})+T(S.X+8,S.Y+8,'ขั้วฟ้าใต้',10,'#7c3aed',{a:'start'}):'');
+  if(o.star!==false){const a=(+o.ra||0)*15*D2R,d=(+o.dec||0)*D2R,sv=[Math.cos(d)*Math.cos(a),Math.cos(d)*Math.sin(a),Math.sin(d)];
+    s+=path(circ(t=>[Math.cos(t)*Math.cos(a),Math.cos(t)*Math.sin(a),Math.sin(t)],60,-Math.PI/2,Math.PI/2),{f:st('#94a3b8',1),b:st('#94a3b8',.8,'3 3')});
+    s+=path(circ(t=>[Math.cos(t)*Math.cos(a),Math.cos(t)*Math.sin(a),Math.sin(t)],30,0,d),{f:st('#dc2626',2.2),b:st('#dc2626',1.8,'4 3')})+path(circ(t=>[Math.cos(t)*1.0,Math.sin(t)*1.0,0],40,0,a),{f:st('#2563eb',3)+' opacity=".8"',b:st('#2563eb',2.4,'4 3')+' opacity=".8"'});
+    const sp=pr(sv),o0=pr([0,0,0]);s+=`<path d="M${f(o0.X)},${f(o0.Y)}L${f(sp.X)},${f(sp.Y)}" ${st('#dc2626',1,'2 3')}/>`+P(`M${f(sp.X)},${f(sp.Y-8)}l2.2,5.4 5.8,.4-4.5,3.7 1.4,5.6-4.9,-3.1-4.9,3.1 1.4,-5.6-4.5,-3.7 5.8,-.4z`,'#fde047','#a16207',1);
+    if(lab){const h=Math.floor(+o.ra||0),m=Math.round(((+o.ra||0)-h)*60);const md=pr([Math.cos(d/2)*Math.cos(a)*1.05,Math.cos(d/2)*Math.sin(a)*1.05,Math.sin(d/2)*1.05]),ma=pr([Math.cos(a/2)*1.16,Math.sin(a/2)*1.16,0]);
+      s+=T(md.X+8,md.Y,`เดคลิเนชัน δ = ${(+o.dec>=0?'+':'')+num0(+o.dec)}°`,11,'#b91c1c',{a:'start',b:1})+T(ma.X,ma.Y+12,`ไรต์แอสเซนชัน α = ${h}h ${String(m).padStart(2,'0')}m`,11,'#1d4ed8',{b:1})+(o.starName?T(sp.X+10,sp.Y-10,esc(o.starName),11,'#a16207',{a:'start',b:1}):'');}}
+  const e0=pr([0,0,0]);s+=C(e0.X,e0.Y,7,'#3b82f6','#1e3a8a',1)+(lab?T(e0.X,e0.Y+16,'โลก',10,'#1e3a8a'):'');
+  if(lab)s+=T(W/2,H-12,'α วัดไปทางตะวันออกตามเส้นศูนย์สูตรฟ้าจากจุดวสันตวิษุวัต (0h–24h) · δ วัดจากเส้นศูนย์สูตรฟ้า (−90° ถึง +90°)',11,'#475569');
+  return s;}
+const STARS={sirius:['ดาวซิริอุส',6.7525,-16.716],betel:['ดาวบีเทลจุส',5.9195,7.407],polaris:['ดาวเหนือ (Polaris)',2.5303,89.264],vega:['ดาวเวกา',18.6156,38.784],antares:['ดาวแอนทาเรส',16.4901,-26.432]};
+
 const noonAlt=(phi,d)=>{const a=90-Math.abs(phi-d);return a;};
-TYPES.celsphere={name:'ทรงกลมท้องฟ้า',box:true,svg(o,exp){return boxT(o,hit(o,exp)+csLayout(o));},
-  onProp(o,p,v){if(['lat','vaz','vel','alt','az'].includes(p))o[p]=+v;},
-  act(o,a){const PR={msk:16.2,bkk:13.8,eq:0,np:90,cm:18.8,s35:-35};if(a.startsWith('lat:'))o.lat=PR[a.slice(4)];},
-  panel(o){const phi=+o.lat;const n=d=>{const a=noonAlt(phi,d);return a<0?'ไม่ขึ้นเหนือขอบฟ้า':num0(a)+'° ทาง'+(d>phi?'เหนือ':d<phi?'ใต้':'เหนือศีรษะ');};
-    return header('ทรงกลมท้องฟ้า','Celestial sphere · horizon system')+`<div class="sec"><h5>ผู้สังเกต</h5>${rng_('lat',-90,90,.1,o.lat,'ละติจูด','°')}
+TYPES.celsphere={name:'ทรงกลมท้องฟ้า',box:true,svg(o,exp){return boxT(o,hit(o,exp)+(o.sys==='eq'?eqLayout(o):csLayout(o)));},
+  onProp(o,p,v){if(['lat','vaz','vel','alt','az','ra','dec'].includes(p))o[p]=+v;if(['ra','dec'].includes(p))o.starName='';},
+  act(o,a){const PR={msk:16.2,bkk:13.8,eq:0,np:90,cm:18.8,s35:-35};if(a.startsWith('lat:'))o.lat=PR[a.slice(4)];if(a.startsWith('star:')){const S=STARS[a.slice(5)];o.starName=S[0];o.ra=S[1];o.dec=S[2];o.star=true;}},
+  panel(o){if(o.sys==='eq')return header('ทรงกลมท้องฟ้า','Equatorial system · α, δ')+`<div class="sec"><h5>ระบบพิกัด</h5><div class="row">${segB('sys','eq',[['hz','ขอบฟ้า (h, A)'],['eq','ศูนย์สูตร (α, δ)']])}</div></div>
+    <div class="sec"><h5>ตำแหน่งดาว</h5>${rng_('ra',0,23.99,.01,o.ra??5.5,'α (ชั่วโมง)','h')}${rng_('dec',-90,90,.1,o.dec??20,'δ','°')}
+    <div class="row" style="flex-wrap:wrap;gap:5px">${btn('star:sirius','ซิริอุส')}${btn('star:betel','บีเทลจุส')}${btn('star:vega','เวกา')}${btn('star:antares','แอนทาเรส')}${btn('star:polaris','ดาวเหนือ')}</div>
+    <div class="hint">พิกัด J2000 · 1h ของไรต์แอสเซนชัน = 15° · ดาวที่มี δ เท่ากับละติจูดผู้สังเกตจะผ่านจุดเหนือศีรษะ</div></div>
+    <div class="sec"><h5>แสดง</h5><div class="row" style="flex-wrap:wrap;gap:6px 14px">${chk('ecliptic',o.ecliptic!==false,'สุริยวิถี')}${chk('star',o.star!==false,'ดาวและมุม')}${chk('labels',o.labels!==false,'ป้ายกำกับ')}</div>${rng_('vaz',-180,180,1,o.vaz??25,'หมุนมุมมอง','°')}${rng_('vel',5,60,1,o.vel??22,'มุมก้มมอง','°')}</div>`+posSec(o);
+    const phi=+o.lat;const n=d=>{const a=noonAlt(phi,d);return a<0?'ไม่ขึ้นเหนือขอบฟ้า':num0(a)+'° ทาง'+(d>phi?'เหนือ':d<phi?'ใต้':'เหนือศีรษะ');};
+    return header('ทรงกลมท้องฟ้า','Celestial sphere · horizon system')+`<div class="sec"><h5>ระบบพิกัด</h5><div class="row">${segB('sys','hz',[['hz','ขอบฟ้า (h, A)'],['eq','ศูนย์สูตร (α, δ)']])}</div></div><div class="sec"><h5>ผู้สังเกต</h5>${rng_('lat',-90,90,.1,o.lat,'ละติจูด','°')}
     <div class="row" style="flex-wrap:wrap;gap:5px">${btn('lat:msk','มหาสารคาม 16.2°N')}${btn('lat:bkk','กรุงเทพฯ 13.8°N')}${btn('lat:cm','เชียงใหม่ 18.8°N')}${btn('lat:eq','ศูนย์สูตร 0°')}${btn('lat:np','ขั้วโลกเหนือ')}${btn('lat:s35','35°S')}</div>
     <div class="hint" style="background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px">มุมเงยของขั้วฟ้าเหนือ = ละติจูด = <b>${num0(phi)}°</b><br>ดวงอาทิตย์เวลาเที่ยงสุริยะ:<br>· วันวสันตวิษุวัต/ศารทวิษุวัต: <b>${n(0)}</b><br>· ครีษมายัน (≈21 มิ.ย.): <b>${n(23.44)}</b><br>· เหมายัน (≈22 ธ.ค.): <b>${n(-23.44)}</b></div></div>
     <div class="sec"><h5>ดาวและพิกัดขอบฟ้า</h5>${rng_('alt',0,90,1,o.alt,'มุมเงย h','°')}${rng_('az',0,359,1,o.az,'มุมทิศ A','°')}<div class="hint">มุมทิศวัดจากทิศเหนือไปทางตะวันออก (N = 0°, E = 90°, S = 180°, W = 270°)</div></div>
