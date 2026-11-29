@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta name="physidraw-build" content="2026.11.29-2">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhysiDraw — วาดไดอะแกรมฟิสิกส์</title>
 <meta name="description" content="PhysiDraw — เว็บวาดไดอะแกรมฟิสิกส์ วงจรไฟฟ้า ทัศนศาสตร์ กลศาสตร์ และเครื่องมือวิทยาศาสตร์ ส่งออก PNG/SVG">
@@ -362,6 +364,7 @@ footer .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:in
   <span class="grow"></span>
   <span id="stCount"></span>
   <span id="stPos"></span>
+  <span id="buildTag" title="เวอร์ชันของโปรแกรม" style="color:var(--faint)">v2026.11.29-2</span>
 </footer>
 <nav id="mnav">
   <button data-sheet="lib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>คลังภาพ</span></button>
@@ -1862,20 +1865,29 @@ function init(){
   addEventListener('resize',()=>{renderOverlay();updSelbar();});setSideTab('props');
 }
 document.addEventListener('DOMContentLoaded',init);
+/* ---------- update check: tell the user when a newer version is on the server ---------- */
+const BUILD=(document.querySelector('meta[name="physidraw-build"]')||{}).content||'dev';
+function checkUpdate(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/name="physidraw-build" content="([^"]+)"/);if(m&&m[1]!==BUILD)showUpdate(m[1]);}).catch(()=>{});}
+function showUpdate(v){if(document.getElementById('updBar'))return;const b=document.createElement('div');b.id='updBar';
+  b.style.cssText='position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:80;background:#0f172a;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;max-width:92vw';
+  b.innerHTML=`<span>มีเวอร์ชันใหม่ (v${esc(v)}) — งานที่เปิดอยู่บันทึกไว้แล้ว</span><button class="btn pri" style="height:30px">โหลดเวอร์ชันใหม่</button><button class="ib" style="color:#fff" title="ปิด">✕</button>`;
+  b.querySelector('.btn').onclick=()=>{queueSave();setTimeout(()=>{location.href=location.pathname+'?v='+encodeURIComponent(v);},150);};b.querySelector('.ib').onclick=()=>b.remove();document.body.appendChild(b);}
+document.addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('buildTag');if(t)t.textContent='v'+BUILD;});setTimeout(checkUpdate,1500);setInterval(checkUpdate,10*60*1000);
+
 </script>
 <!-- Subject modules (loaded after the core; the editor still works if a module fails to load) -->
-<script src="js/elements.js"></script>
-<script src="js/chemistry.js"></script>
-<script src="js/chemistry-lab.js"></script>
-<script src="js/chemistry-templates.js"></script>
-<script src="js/biology.js"></script>
-<script src="js/biology-body.js"></script>
-<script src="js/biology-tools.js"></script>
-<script src="js/biology-templates.js"></script>
-<script src="js/astronomy.js"></script>
-<script src="js/astronomy-tools.js"></script>
-<script src="js/astronomy-templates.js"></script>
-<script src="js/physics-templates.js"></script>
-<script src="js/taxonomy.js"></script>
+<script src="js/elements.js?v=2026.11.29-2"></script>
+<script src="js/chemistry.js?v=2026.11.29-2"></script>
+<script src="js/chemistry-lab.js?v=2026.11.29-2"></script>
+<script src="js/chemistry-templates.js?v=2026.11.29-2"></script>
+<script src="js/biology.js?v=2026.11.29-2"></script>
+<script src="js/biology-body.js?v=2026.11.29-2"></script>
+<script src="js/biology-tools.js?v=2026.11.29-2"></script>
+<script src="js/biology-templates.js?v=2026.11.29-2"></script>
+<script src="js/astronomy.js?v=2026.11.29-2"></script>
+<script src="js/astronomy-tools.js?v=2026.11.29-2"></script>
+<script src="js/astronomy-templates.js?v=2026.11.29-2"></script>
+<script src="js/physics-templates.js?v=2026.11.29-2"></script>
+<script src="js/taxonomy.js?v=2026.11.29-2"></script>
 </body>
 </html>
