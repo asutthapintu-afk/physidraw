@@ -14,10 +14,10 @@
 @font-face{font-family:'IBM Plex Sans Thai';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:'IBM Plex Sans Thai';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{--bg:#e3e9f1;--panel:#ffffff;--line:#e2e7ef;--line2:#cfd7e3;--ink:#16264a;--ink2:#2b3a5c;--muted:#5d6b88;--faint:#8f9bb3;
-  --acc:#4f46e5;--acc2:#eef0ff;--acc3:#c7cbff;--shadow:none;--hover:#f1f4f9}
+:root{--bg:#EEF1F6;--panel:#ffffff;--line:#e2e7ef;--line2:#cfd7e3;--ink:#17233B;--ink2:#2c3852;--muted:#5d6880;--faint:#8f9bb3;
+  --acc:#5146C7;--acc2:#efeefc;--acc3:#cbc7f2;--shadow:none;--hover:#f1f4f9}
 body{font-family:'Sarabun','IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;color:var(--ink)}
-#app{grid-template-rows:54px 1fr 28px}
+#app{grid-template-rows:56px 1fr 28px}
 
 /* ---------- top bar ---------- */
 header{gap:6px;padding:0 10px;border-bottom:1px solid var(--line)}
@@ -44,7 +44,7 @@ header{gap:6px;padding:0 10px;border-bottom:1px solid var(--line)}
 .menu .mh{font-size:11.5px;color:var(--muted);padding:6px 12px 2px;font-weight:600}
 
 /* ---------- library ---------- */
-main{grid-template-columns:276px 1fr 296px}
+main{grid-template-columns:252px 1fr 272px}
 #lib{border-right:1px solid var(--line)}
 .libhead{padding:12px 12px 10px}
 .search input{height:38px;font-size:14px;background:#f5f7fb;border-color:var(--line)}
@@ -58,18 +58,18 @@ main{grid-template-columns:276px 1fr 296px}
 .crumb b{color:var(--ink);font-weight:600}
 .crumb button{border:none;background:none;color:var(--acc);font-weight:600;font-size:12.5px;padding:0;margin-left:auto}
 .cath{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink2);padding:7px 2px}
-.item{border-color:#e6eaf1;box-shadow:none;padding:8px 5px 7px;border-radius:12px}
+.item{border-color:#e3e7ef;box-shadow:none;padding:10px 6px 8px;border-radius:12px;position:relative}
 .item:hover{box-shadow:0 4px 12px rgba(22,38,74,.08);transform:none;border-color:#c9cdf9}
-.item span{font-size:12px;line-height:1.55;min-height:3.1em;padding-top:1px;color:var(--ink2);-webkit-line-clamp:2}
-.item svg{height:54px}
-@media (hover:none){.fav{opacity:1}.item:hover{box-shadow:none}}
+.item span{font-size:12.5px;line-height:1.6;min-height:3.2em;padding:2px 2px 0;color:var(--ink2);-webkit-line-clamp:2}
+.item svg{height:58px;margin-bottom:4px}
+@media (hover:none){.item:hover{box-shadow:none}}
 
 /* ---------- desk & sheet ---------- */
 #wrap{background:var(--bg)}
 .rail{left:10px;top:10px;border-color:var(--line);box-shadow:0 1px 2px rgba(22,38,74,.05);padding:6px;gap:3px;border-radius:14px}
 .rail .ib.tl{width:58px;height:50px;border-radius:10px;position:relative;color:var(--ink2);gap:2px}
 .rail .ib.tl span{font-size:11px;line-height:1.35;color:var(--ink2);font-weight:500}
-.rail .ib.tl.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 2px 6px rgba(79,70,229,.32)}
+.rail .ib.tl.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 2px 6px rgba(81,70,199,.32)}
 .rail .ib.tl.on span{color:#fff;font-weight:600}
 .rail .ib.tl.on::after{content:'';position:absolute;left:-6px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--acc)}
 .rail .rsep{height:1px;background:var(--line);margin:3px 4px}
@@ -116,7 +116,7 @@ body.focus #lib,body.focus #side{visibility:hidden;overflow:hidden;border:none}
 
 /* ---------- tablet (iPad portrait): library & properties become temporary drawers ---------- */
 @media (min-width:761px) and (max-width:1100px){
-  #app{grid-template-rows:54px 1fr 64px;height:100vh;height:100dvh}
+  #app{grid-template-rows:56px 1fr 64px;height:100vh;height:100dvh}
   footer{display:none}
   main{grid-template-columns:1fr!important;position:relative}
   #lib,#side{position:fixed;top:54px;bottom:calc(64px + env(safe-area-inset-bottom));width:min(360px,46vw);z-index:40;transition:transform .24s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 40px rgba(22,38,74,.22);visibility:visible}
@@ -142,9 +142,49 @@ body.focus #lib,body.focus #side{visibility:hidden;overflow:hidden;border:none}
 }
 /* ---------- phone tweaks on top of the existing bottom-sheet layout ---------- */
 @media (max-width:760px){
+  #app{grid-template-rows:50px 1fr 60px}
+  main{grid-template-columns:1fr!important}
+  .rail{left:8px;right:8px;top:8px}
+
   #btnFile,#btnTpl,#qaSw,#styleSw,#btnFocus,#btnExport{display:none!important}
   #btnCopy .lbl{display:none}
   #btnCopy{padding:0 10px}
   .docname{font-size:15px}
   .rail .ib.tl span{font-size:10.5px}
 }
+
+/* ---------- round 1 (spec §5): library cards, favourites, selection chip, inline label editor ---------- */
+@media (min-width:761px){.grid3{grid-template-columns:repeat(2,1fr);gap:8px}}
+.btn.pri:hover{background:#453bb0}
+.fav{opacity:1!important;position:absolute;top:3px;right:3px;width:28px;height:28px;display:grid;place-items:center;border:none;background:transparent;border-radius:8px;font-size:16px;line-height:1;color:#b9c0cf;cursor:pointer;touch-action:manipulation}
+.fav:hover{background:var(--hover);color:#d99a00}
+.fav.on{color:#e0a100}
+.libnote{margin:4px 2px 10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px dashed var(--line2);color:var(--muted);font-size:12.5px;line-height:1.6}
+.selchip{position:absolute;z-index:6;display:none;align-items:center;gap:2px;transform:translateY(-100%);background:var(--ink);color:#fff;border-radius:9px;padding:2px 2px 2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px rgba(23,35,59,.22);pointer-events:auto}
+.selchip.show{display:flex}
+.selchip .nm{max-width:190px;overflow:hidden;text-overflow:ellipsis;padding-right:4px;line-height:1.7}
+.selchip button{border:none;background:rgba(255,255,255,.14);color:#fff;border-radius:7px;height:26px;padding:0 9px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px;cursor:pointer;touch-action:manipulation}
+.selchip button:hover{background:rgba(255,255,255,.26)}
+@media (pointer:coarse){.selchip button{height:34px;padding:0 12px;font-size:13.5px}}
+.ledit{position:absolute;z-index:8;display:none;transform:translate(-50%,-50%);min-width:160px;background:#fff;border:2px solid var(--acc);border-radius:10px;box-shadow:0 8px 26px rgba(23,35,59,.22);padding:6px}
+.ledit.show{display:block}
+.ledit input,.ledit textarea{width:100%;border:none;outline:none;font:600 16px/1.5 'Sarabun','IBM Plex Sans Thai',sans-serif;color:var(--ink);background:transparent;padding:2px 4px;resize:none}
+.ledit small{display:block;color:var(--muted);font-size:11.5px;padding:2px 4px 0}
+/* copy split button + export presets */
+.splitbtn{display:flex}
+.splitbtn #btnCopy{border-top-right-radius:0;border-bottom-right-radius:0}
+#btnCopyMore{height:34px;width:28px;padding:0;border-top-left-radius:0;border-bottom-left-radius:0;border-left:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.presets button{border:1.5px solid var(--line2);background:#fff;border-radius:11px;padding:9px 11px;text-align:left;cursor:pointer;color:var(--ink)}
+.presets button b{display:block;font-size:14px}
+.presets button span{font-size:12px;color:var(--muted)}
+.presets button.on{border-color:var(--acc);background:var(--acc2)}
+.exmode{font-size:12.5px;color:var(--muted);margin:2px 0 10px}
+.exmode b{color:var(--ink)}
+/* template window */
+.tsearch{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.tsearch input{flex:1;height:38px;border:1px solid var(--line2);border-radius:10px;padding:0 12px;font-size:14px}
+.tsearch input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.tcard .tcat{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--acc);background:var(--acc2);border-radius:6px;padding:1px 7px}
+.tcard .qa{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:600;color:#0f766e;background:#e6f6f3;border-radius:6px;padding:1px 7px}
+.ledit code{background:var(--hover);border-radius:4px;padding:0 4px;font-size:11.5px}
