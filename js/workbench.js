@@ -88,17 +88,20 @@ const GROUPS=[['light','รังสีแสง',[['ray','รังสีแส
 const lastIn={};GROUPS.forEach(([g,,t])=>lastIn[g]=t[0][0]);
 const icoFor=k=>k==='@graph'?ICON.graph:ICON[k];
 buildRail=function(){const t=(k,lab,title)=>`<button class="ib tl" data-tool="${k}" title="${title}">${IC(ICON[k],19)}<span>${lab}</span></button>`;
-  let h=t('select','เลือก','เลือก / ย้าย (V)')+t('hand','เลื่อน','เลื่อนมุมมอง (H หรือกด Space ค้าง)')+t('text','ข้อความ','ข้อความ (T)')+t('line','เส้นตรง','เส้นตรง (L)')+t('arrow','ลูกศร','ลูกศร / เวกเตอร์แรง (A)')+'<div class="rsep"></div>';
+  let h=t('select','เลือก','เลือก / ย้าย (V)')+t('hand','เลื่อน','เลื่อนมุมมอง (H หรือกด Space ค้าง)')+t('text','ข้อความ','ข้อความ (T)')+t('line','เส้น','เส้นตรง (L)')+t('arrow','ลูกศร','ลูกศร / เวกเตอร์แรง (A)')+'<div class="rsep"></div>';
   GROUPS.forEach(([g,name])=>{h+=`<button class="ib tl grp" data-grp="${g}" title="${name} — แตะเพื่อเลือกเครื่องมือ">${IC(icoFor(lastIn[g]),19)}<span>${name}</span><i class="chev"></i></button>`;});
-  $('#rail').innerHTML=h;railSync(tool);};
+  h+=`<button class="ib tl grp grpall" data-grp="all" title="เครื่องมือเฉพาะบท: รังสีแสง · สายไฟ · เส้นอื่น ๆ · วัดและกราฟ">${IC('<path d="M4 6h16M4 12h16M4 18h10"/>',19)}<span>เฉพาะบท</span><i class="chev"></i></button>`;
+  $('#rail').innerHTML=h;railSync(tool);if(window.fitToolrow)fitToolrow();};
 const fly=document.createElement('div');fly.className='flyout';fly.id='railFly';$('#wrap').appendChild(fly);
-function openFly(btn,g){const G=GROUPS.find(x=>x[0]===g);if(!G)return;fly.innerHTML=`<h6>${G[1]}</h6>`+G[2].map(([k,n,key])=>`<button data-ft="${k}" class="${tool===k?'on':''}">${IC(icoFor(k),18)}<span>${n}</span>${key?`<small>${key}</small>`:''}</button>`).join('');fly.dataset.g=g;fly.classList.add('show');
+function openFly(btn,g){const GS=g==='all'?GROUPS:GROUPS.filter(x=>x[0]===g);if(!GS.length)return;
+  fly.innerHTML=GS.map(G=>`<h6>${G[1]}</h6>`+G[2].map(([k,n,key])=>`<button data-ft="${k}" class="${tool===k?'on':''}">${IC(icoFor(k),18)}<span>${n}</span>${key?`<small>${key}</small>`:''}</button>`).join('')).join('');fly.dataset.g=g;fly.classList.add('show');fly.classList.toggle('multi',g==='all');
   const wr=$('#wrap').getBoundingClientRect(),r=btn.getBoundingClientRect(),horiz=getComputedStyle($('#rail')).flexDirection==='row';
   if(horiz){fly.style.left=Math.min(r.left-wr.left,wr.width-230)+'px';fly.style.top=(r.bottom-wr.top+6)+'px';}else{fly.style.left=(r.right-wr.left+8)+'px';fly.style.top=Math.min(r.top-wr.top,wr.height-fly.offsetHeight-8)+'px';}}
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;e.stopPropagation();if(fly.classList.contains('show')&&fly.dataset.g===b.dataset.grp){fly.classList.remove('show');return;}openFly(b,b.dataset.grp);},true);
-fly.addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b)return;const k=b.dataset.ft,g=fly.dataset.g;fly.classList.remove('show');if(k==='@graph'){insertGraph(viewCenter());return;}lastIn[g]=k;setTool(k);buildRail();});
+fly.addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b)return;const k=b.dataset.ft;fly.classList.remove('show');if(k==='@graph'){insertGraph(viewCenter());return;}const G=GROUPS.find(x=>x[2].some(t=>t[0]===k));if(G)lastIn[G[0]]=k;setTool(k);buildRail();});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#railFly')&&!e.target.closest('[data-grp]'))fly.classList.remove('show');});
-window.railSync=function(t){document.querySelectorAll('#rail [data-grp]').forEach(b=>{const G=GROUPS.find(x=>x[0]===b.dataset.grp);const inG=G&&G[2].some(x=>x[0]===t);b.classList.toggle('on',!!inG);
+window.railSync=function(t){const all=document.querySelector('#rail [data-grp=all]');if(all)all.classList.toggle('on',GROUPS.some(G=>G[2].some(x=>x[0]===t)));
+  document.querySelectorAll('#rail [data-grp]:not([data-grp=all])').forEach(b=>{const G=GROUPS.find(x=>x[0]===b.dataset.grp);const inG=G&&G[2].some(x=>x[0]===t);b.classList.toggle('on',!!inG);
     if(inG&&lastIn[G[0]]!==t){lastIn[G[0]]=t;b.querySelector('svg').outerHTML=IC(icoFor(t),19);}});};
 
 /* ================= focus mode: fold the side panels and fit the sheet; restore on exit ================= */
@@ -249,4 +252,67 @@ $('#tplTabs').addEventListener('input',e=>{if(e.target.id==='tq')renderTplGrid()
 $('#tplTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;e.stopPropagation();tplSubj=b.dataset.ts;const q=$('#tq');if(q)q.value='';renderTplGrid();},true);
 
 window.__wb={copyImage,saveJson,setView,hasQA,embedFonts,dominantCat,toggleFocus,openLabelEditor,downloadPng,settingsText,toneNow};
+
+/* ====================================================================================
+   Layout v3 (reference mock-up): tool row above the sheet with โจทย์ / เฉลย, roomier board,
+   header menus แม่แบบ ▾ / ส่งออก ▾, subject + category selectors, panel header card
+   ==================================================================================== */
+/* ---------- saving files works both on GitHub Pages and inside the Claude artifact ---------- */
+function saveFile(name,data){if(DL)return DL.save({filename:name,data}).then(()=>toast('บันทึก '+name+' แล้ว')).catch(e=>{if(e&&e.code==='declined')return;directDownload(name,data);});directDownload(name,data);return Promise.resolve();}
+downloadPng=function(){if(!doc.objects.length){toast('ยังไม่มีอะไรบนแผ่นงาน');return;}const{svg,w,h}=buildSVG(ex.area,ex.bg);svgToPng(svg,w,h,ex.scale).then(r=>saveFile(fname('png'),r.blob));};
+ACT.dlpng=()=>downloadPng();
+
+/* ---------- tool row above the board ---------- */
+const wrap=$('#wrap'),row=document.createElement('div');row.id='toolrow';row.className='toolrow';wrap.insertBefore(row,wrap.firstChild);
+row.appendChild($('#rail'));
+const qaBox=document.createElement('div');qaBox.className='trgroup';qaBox.append($('#qaSw'));row.appendChild(qaBox);
+const sp=document.createElement('div');sp.className='trgrow';row.appendChild(sp);
+row.appendChild($('#styleSw'));
+/* compact row: the colour/mono switch shows its current state; tapping it flips to the other */
+$('#styleSw').addEventListener('click',e=>{if(!row.classList.contains('c2'))return;const b=e.target.closest('[data-st]');if(!b||!b.classList.contains('on'))return;e.stopImmediatePropagation();const o=$('#styleSw').querySelector('[data-st]:not(.on)');if(o)o.click();},true);
+$('#styleSw').title='สีหรือขาวดำ — ใช้กับภาพที่คัดลอกและส่งออกด้วย';
+$('#qaSw').title='สลับมุมมองโจทย์ / เฉลย — ภาพที่คัดลอกและส่งออกจะเป็นแบบที่เห็น';
+/* the switch is always offered on the row; on a sheet without answer layers it explains how to make one */
+const qaHint=document.createElement('button');qaHint.className='qahint';qaHint.id='qaHint';qaHint.innerHTML=`<span>โจทย์</span><span>เฉลย</span>`;qaHint.title='แผนภาพนี้ยังไม่มีส่วนเฉลย — เลือกวัตถุ แล้วตั้ง “แสดงในมุมมอง” เป็นเฉพาะเฉลย ที่แผงคุณสมบัติ';
+qaBox.append(qaHint);qaHint.onclick=()=>tip('ยังไม่มีส่วนเฉลย — เลือกวัตถุ แล้วตั้ง “แสดงในมุมมอง → เฉพาะเฉลย” ที่แผงคุณสมบัติ (ใต้ “ตำแหน่งละเอียด”)');
+const uq=updQA;updQA=function(){uq();qaHint.hidden=hasQA();};
+/* priority layout: shrink group buttons into one menu, then tool labels, only when the row is too narrow */
+window.fitToolrow=function(){row.classList.remove('c1','c2','c3');for(const c of['c1','c2','c3']){if(row.scrollWidth<=row.clientWidth+1)return;row.classList.add(c);}};
+new ResizeObserver(()=>fitToolrow()).observe(row);
+const fitOld=fit;fit=function(){fitOld.apply(this,arguments);};
+
+/* ---------- header: brand, editable name, menus ---------- */
+const dn=$('#docname'),box=document.createElement('label');box.className='docbox';dn.replaceWith(box);box.append(dn);box.insertAdjacentHTML('beforeend',ICN('<path d="M4 20h4L19 9l-4-4L4 16z"/>',15,1.9));
+$('#btnTpl').innerHTML=`<span class="lbl">แม่แบบ</span>${ICN('<path d="m6 9 6 6 6-6"/>',12,2.4)}`;$('#btnTpl').classList.add('ghost');
+$('#btnExport').innerHTML=`${ICN('<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>')}<span class="lbl">ส่งออก</span>${ICN('<path d="m6 9 6 6 6-6"/>',12,2.4)}`;$('#btnExport').classList.add('ghost');
+$('#btnFocus').classList.add('ghost');
+function loadTpl(i){const t=TPL[i];if(!t)return;doc=t[2]();doc.tpl=t[0];tcache={};sel=[];$('#docname').value=doc.name;syncStyleSw();render();renderPanel();fit();commit();afterDocLoad('template');}
+window.loadTpl=loadTpl;
+const TPL_IC='<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>';
+$('#btnTpl').onclick=null;$('#btnTpl').addEventListener('click',e=>{e.stopPropagation();if(fm.classList.contains('show')&&fm.dataset.k==='tpl'){fm.classList.remove('show');return;}
+  const subjName=(SUBJ.find(x=>x[0]===libSubj)||[])[1]||'';const list=TPL.map((t,i)=>[t,i]).filter(([t])=>(t[3]||'phys')===libSubj).slice(0,8);
+  openMenu(e.currentTarget,[`#แม่แบบ${subjName}`,...list.map(([t,i])=>[`tpl:${i}`,esc(t[0]),TPL_IC]),'-',['tplall','ดูแม่แบบทั้งหมด / ค้นหา…','<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>']]);fm.dataset.k='tpl';},true);
+ACT.tplall=()=>openTpl(libSubj);
+fm.addEventListener('click',e=>{const b=e.target.closest('[data-fm^="tpl:"]');if(!b)return;e.stopImmediatePropagation();fm.classList.remove('show');loadTpl(+b.dataset.fm.slice(4));},true);
+function exportWith(pre){ex.fmt='png';ex.scale=3;if(pre==='slide'){ex.tone='color';ex.white=false;ex.bg=doc.bg!=='transparent';}else{ex.tone='mono';ex.bg=true;ex.white=true;}saveEx();downloadPng();toast(pre==='slide'?'ส่งออกภาพสำหรับสไลด์ (PNG สี 3×)':'ส่งออกภาพสำหรับข้อสอบ (PNG ขาวดำ 3× พื้นขาว)');}
+Object.assign(ACT,{ex_slide:()=>exportWith('slide'),ex_exam:()=>exportWith('exam'),ex_svg:()=>{if(!doc.objects.length)return;const{svg}=buildSVG(ex.area,ex.bg);saveFile(fname('svg'),svg);}});
+$('#btnExport').onclick=null;$('#btnExport').addEventListener('click',e=>{e.stopPropagation();if(fm.classList.contains('show')&&fm.dataset.k==='exp'){fm.classList.remove('show');return;}
+  openMenu(e.currentTarget,['#'+(hasQA()?`ใช้มุมมองที่เห็น: ${(doc.view||'a')==='q'?'โจทย์':'เฉลย'}`:'ใช้ภาพตามที่เห็นบนกระดาน'),['ex_slide','สำหรับสไลด์ — PNG สี 3×','<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'],['ex_exam','สำหรับข้อสอบ — PNG ขาวดำ 3× พื้นขาว','<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>'],
+    ['ex_svg','SVG เวกเตอร์ (แก้ต่อได้)','<path d="m8 16-4-4 4-4M16 8l4 4-4 4"/>'],['save','บันทึกไฟล์ไว้แก้ต่อ (.json)','<path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 3v5h8V3"/>'],'-',['exset','ตั้งค่าการส่งออกเพิ่มเติม…','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>']]);fm.dataset.k='exp';
+  const r=e.currentTarget.getBoundingClientRect(),m=fm.getBoundingClientRect();fm.style.left=Math.max(8,Math.min(r.left,innerWidth-m.width-8))+'px';},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#btnTpl')||e.target.closest('#btnExport'))e.stopPropagation();},true);
+
+/* ---------- library: subject selector + category selector ---------- */
+const subjSel=document.createElement('select');subjSel.id='subjSel';subjSel.setAttribute('aria-label','เลือกวิชา');
+$('#subj').before(subjSel);
+const bs=buildSubj;buildSubj=function(){bs();subjSel.innerHTML=SUBJ.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');subjSel.value=libSubj;};
+subjSel.addEventListener('change',()=>{const b=$(`#subj [data-s="${subjSel.value}"]`);if(b)b.click();});
+$('#q').placeholder='ค้นหาอุปกรณ์ (ไทย/อังกฤษ)';
+
+/* ---------- properties: header card with the item's picture ---------- */
+const rp=renderPanel;renderPanel=function(){rp.apply(this,arguments);const o=sel.length===1?selObjs()[0]:null;const ph=$('#props .ph');if(!ph)return;
+  if(o&&o.type==='shape'&&DEF[o.key]&&!ph.querySelector('.phthumb')){let t='';try{t=thumb(DEF[o.key]);}catch(e){}ph.insertAdjacentHTML('afterbegin',`<div class="phthumb">${t}</div>`);}};
+
+buildSubj();buildRail();
+window.__wb.loadTpl=loadTpl;window.__wb.fitToolrow=fitToolrow;
 })();

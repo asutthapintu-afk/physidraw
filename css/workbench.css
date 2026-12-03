@@ -199,3 +199,77 @@ body.focus #lib,body.focus #side{visibility:hidden;overflow:hidden;border:none}
 /* the name chip must not swallow taps meant for objects underneath it — only its button is interactive */
 .selchip{pointer-events:none}
 .selchip button{pointer-events:auto}
+
+/* =================== layout v3 — reference mock-up =================== */
+main{grid-template-columns:240px 1fr 272px}
+.brand div{display:block}
+.brand small{display:none!important}
+.brand b{font-size:19px;letter-spacing:-.2px;color:var(--ink)}
+.docbox{display:flex;align-items:center;gap:6px;height:38px;border:1px solid var(--line2);border-radius:10px;padding:0 10px 0 12px;background:#fff;color:var(--muted);cursor:text;flex:0 1 260px;min-width:120px}
+.docbox:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.docbox .docname{border:none!important;background:transparent!important;box-shadow:none!important;padding:0;height:34px;width:100%;flex:1;min-width:0;font-size:15px}
+.docbox svg{flex:none}
+/* tool row above the sheet */
+#wrap{--tr:64px}
+#stage{top:var(--tr);height:calc(100% - var(--tr))}
+.toolrow{position:absolute;left:10px;right:10px;top:8px;height:48px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 6px;z-index:4;overflow:hidden}
+.toolrow .rail{position:static;flex-direction:row;align-items:center;max-height:none;overflow:visible;border:none;box-shadow:none;background:transparent;padding:0;gap:2px;flex:none}
+.toolrow .rail .ib.tl{width:auto;height:38px;flex-direction:row;gap:6px;padding:0 9px;border-radius:9px;border:1px solid transparent}
+.toolrow .rail .ib.tl span{font-size:13.5px;font-weight:500;line-height:1;white-space:nowrap}
+.toolrow .rail .ib.tl.on{background:var(--acc2);color:var(--acc);border-color:var(--acc3);box-shadow:none}
+.toolrow .rail .ib.tl.on span{color:var(--acc);font-weight:700}
+.toolrow .rail .ib.tl.on::after{left:12px;right:12px;top:auto;bottom:-6px;width:auto;height:3px}
+.toolrow .rail .rsep{width:1px;height:26px;margin:0 6px;background:var(--line2)}
+.toolrow .rail .grp .chev{position:static;margin-left:-2px;border:none;width:8px;height:8px;opacity:.6;background:none;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
+.toolrow .rail .grpall{display:none}
+.toolrow.c1 .rail .grp:not(.grpall){display:none}
+.toolrow.c1 .rail .grpall{display:flex}
+.toolrow.c3 .rail .ib.tl:not(.grp) span{display:none}
+.toolrow.c3 .rail .ib.tl{padding:0 9px}
+/* c2: colour / mono becomes one small switch that shows the current state */
+.toolrow.c2 #styleSw button:not(.on){display:none}
+.toolrow.c2 #styleSw{cursor:pointer}
+.toolrow.c2 #styleSw button.on{padding:0 12px}
+.trgroup{display:flex;align-items:center;padding-left:8px;border-left:1px solid var(--line2);flex:none}
+.trgrow{flex:1}
+.toolrow #styleSw{flex:none}
+.toolrow .seg2,.toolrow .stylesw{height:36px}
+#qaSw button{min-width:62px;justify-content:center;font-size:14px}
+#qaSw button.on{background:var(--acc);color:#fff}
+#qaSw button.on::before{display:none}
+.qahint{display:flex;height:36px;border:1px dashed var(--line2);border-radius:9px;background:#fff;padding:0;overflow:hidden;color:var(--faint);cursor:help}
+.qahint span{display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600}
+.qahint span+span{border-left:1px dashed var(--line2)}
+.qahint[hidden]{display:none}
+.flyout{z-index:7}
+.flyout.multi{max-height:min(70vh,560px);overflow:auto;width:250px}
+.flyout.multi h6{margin-top:6px}
+/* library */
+#subj{display:none!important}
+#subjSel,.catrow select{width:100%;height:40px;border:1px solid var(--line2);border-radius:10px;padding:0 32px 0 12px;font:700 15px/1 'Sarabun','IBM Plex Sans Thai',sans-serif;color:var(--ink);appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2317233B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center}
+#subjSel{border-color:transparent;background-color:transparent;padding-left:4px;margin:2px 0 4px}
+#subjSel:hover{background-color:var(--hover)}
+.catrow select{background-color:var(--acc2);border-color:var(--acc3);color:var(--ink)}
+.libhead{gap:8px}
+.item{padding:12px 6px 9px}
+/* properties header card */
+#props .ph{margin:12px 12px 6px;border:none;border-radius:12px;background:#eef0f8;padding:10px 10px 10px 10px}
+.phthumb{width:48px;height:48px;flex:none;display:grid;place-items:center;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.phthumb svg{width:40px;height:40px}
+@media (max-width:1100px){#wrap{--tr:62px}}
+@media (max-width:760px){
+  #wrap{--tr:58px}
+  .toolrow{left:6px;right:6px;top:6px;height:46px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .toolrow .trgroup,.toolrow #styleSw,.toolrow .trgrow{display:none}
+}
+@media (pointer:coarse){.toolrow .rail .ib.tl{height:40px}.toolrow{height:52px}#wrap{--tr:68px}}
+#props .ph{flex-wrap:wrap;row-gap:6px}
+#props .ph .ttl{flex:1 1 120px;white-space:normal}
+#props .ph .acts{margin-left:auto}
+.toolrow.c2 #styleSw button.on::after{content:'⇄';margin-left:7px;opacity:.75;font-weight:400}
+@media (min-width:1101px) and (max-width:1220px){main{grid-template-columns:222px 1fr 250px}.toolrow .rail .ib.tl{padding:0 7px;gap:5px}.toolrow{gap:6px}}
+@media (min-width:1101px) and (max-width:1220px){.toolrow .rail .rsep{margin:0 3px}.trgroup{padding-left:6px}#qaSw button{min-width:52px;padding:0 9px}.toolrow{left:8px;right:8px}}
+@media (min-width:761px) and (max-width:900px){#qaSw button{min-width:54px}}
+#props .row input[type=range]{min-width:0;flex:1 1 auto;width:auto}#props .row .val{flex:none;min-width:34px;text-align:right}
+@media (pointer:coarse){.toolrow .seg2,.toolrow .stylesw,.qahint{height:40px}}
+@media (max-width:760px){.brand div{display:none}.docbox{flex:1 1 auto;min-width:0;height:36px;padding:0 8px}.docbox svg{display:none}}
