@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="physidraw-build" content="2026.12.03-2">
+<meta name="physidraw-build" content="2026.12.03-3">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhysiDraw — วาดไดอะแกรมฟิสิกส์</title>
@@ -281,7 +281,7 @@ footer .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:in
 @media (max-width:860px){#btnMore{display:inline-grid!important}}
 @media (pointer:coarse){.lr{height:42px}.lr .li{width:32px;height:32px}.lr .hd{width:26px}}
 </style>
-<link rel="stylesheet" href="css/workbench.css?v=2026.12.03-2">
+<link rel="stylesheet" href="css/workbench.css?v=2026.12.03-3">
 </head>
 <body>
 <div id="app">
@@ -364,7 +364,7 @@ footer .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:in
   <span class="grow"></span>
   <span id="stCount"></span>
   <span id="stPos"></span>
-  <span id="buildTag" title="เวอร์ชันของโปรแกรม" style="color:var(--faint)">v2026.12.03-2</span>
+  <span id="buildTag" title="เวอร์ชันของโปรแกรม" style="color:var(--faint)">v2026.12.03-3</span>
 </footer>
 <nav id="mnav">
   <button data-sheet="lib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>คลังภาพ</span></button>
@@ -1813,9 +1813,10 @@ function T_lens(){const d=newDoc();d.name='การเกิดภาพจา�
   O.push(mkText('แกนมุขสำคัญ',1080,330,{size:13,color:'#64748b'}));
   const q=mkText('จงเขียนรังสีอย่างน้อย 2 เส้นเพื่อหาตำแหน่ง ชนิด และขนาดของภาพ',600,600,{size:17,color:'#1e3a8a'});q.show='q';O.push(q);
   const A=[mkShape('object_arrow',xi,Y+(yi-Y)/2,{w:20,h:Math.abs(yi-Y),rot:180,label:'ภาพ',lp:'bottom'}),
-    mkLine('ray',xo,yt,L,yt,{}),mkLine('ray',L,yt,xi,yi,{}),
-    mkLine('ray',xo,yt,xi,yi,{stroke:'#2563eb'}),
-    mkLine('ray',xo,yt,L,yi,{stroke:'#16a34a'}),mkLine('ray',L,yi,xi,yi,{stroke:'#16a34a'}),
+    mkLine('ray',xo,yt,L,yt,{label:'①',ls:'text',lsz:16,lc:'#dc2626'}),mkLine('ray',L,yt,xi,yi,{}),
+    mkLine('ray',xo,yt,xi,yi,{stroke:'#2563eb',label:'②',ls:'text',lsz:16,lc:'#2563eb'}),
+    mkLine('ray',xo,yt,L,yi,{stroke:'#16a34a',label:'③',ls:'text',lsz:16,lc:'#16a34a'}),mkLine('ray',L,yi,xi,yi,{stroke:'#16a34a'}),
+    mkText('① ขนานแกน → หักเหผ่าน F  ·  ② ผ่านจุดกึ่งกลางเลนส์  ·  ③ ผ่าน F → ขนานแกน',600,612,{size:14,color:'#475569'}),
     mkText('ภาพจริง หัวกลับ ขนาดเล็กกว่าวัตถุ',xi,520,{size:16,color:'#475569'}),
     mkText(`ภาพอยู่ระหว่าง F กับ 2F (s′ = ${(sp/f).toFixed(2)}f) · กำลังขยาย m = ${m.toFixed(2)}`,xi-30,548,{size:14,color:'#64748b'})];
   A.forEach(o=>{o.show='a';o.g='ans';});d.gnames={ans:'เฉลย'};O.push(...A);return d;}
@@ -1832,19 +1833,44 @@ function T_rc(){const d=newDoc();d.name='วงจร RC อนุกรม';d.w
   O.push(mkText('วงจร RC อนุกรม',500,80,{size:26,bold:true}));
   O.push(mkText('τ = RC',500,585,{size:22,font:'serif',italic:true}));
   O.push(mkText('V_C(t) = ε(1 − e^{−t/RC})',500,620,{size:18,font:'serif',italic:true,color:'#475569'}));d.h=680;return d;}
-function T_incline(){const d=newDoc();d.name='แรงบนพื้นเอียง';d.w=1000;d.h=650;const O=d.objects;const th=Math.atan(0.5),s=Math.sin(th),c=Math.cos(th);
+function T_incline(){const d=newDoc();d.name='แรงบนพื้นเอียง';d.w=1000;d.h=680;d.view='a';const O=d.objects;const th=Math.atan(0.5),s=Math.sin(th),c=Math.cos(th);
+  /* slope rises to the right from the base vertex (260,570); the box slides DOWN the slope, so kinetic friction points UP the slope.
+     unit vectors: up-slope (c,−s), down-slope (−c,s), outward normal (−s,−c), into the slope (s,c) */
   O.push(mkShape('floor',480,580,{w:560,h:20}));
   O.push(mkShape('incline',440,480,{w:360,h:180}));
-  const bx=440-s*30,by=480-c*30;O.push(mkShape('block',bx,by,{rot:-th/DEG,label:''}));
-  O.push(mkLine('arrow',bx,by,bx-c*58,by+s*58,{stroke:'#d97706',sw:1.6,dash:'dash'}));
-  O.push(mkLine('arrow',bx,by,bx+s*116,by+c*116,{stroke:'#d97706',sw:1.6,dash:'dash'}));
-  O.push(mkLine('arrow',bx,by,bx,by+130,{stroke:'#dc2626',label:'mg',lc:'#dc2626',lo:-1}));
-  O.push(mkLine('arrow',bx,by,bx-s*120,by-c*120,{stroke:'#2563eb',label:'N',lc:'#2563eb',lo:-1}));
-  O.push(mkLine('arrow',bx,by,bx+c*110,by-s*110,{stroke:'#16a34a',label:'f',lc:'#16a34a'}));
-  O.push(mkText('m',bx-14,by-14,{size:18,font:'serif',italic:true,color:'#92400e'}));
-  O.push(mkText('เส้นประ = องค์ประกอบของ mg',800,330,{size:14,color:'#b45309',align:'left'}));
-  O.push(mkText('แผนภาพวัตถุอิสระบนพื้นเอียง',500,70,{size:26,bold:true}));
-  O.push(mkText('ΣF_x = mg sinθ − f\nN = mg cosθ\nf = μ_k N',800,220,{size:20,font:'serif',italic:true,align:'left'}));return d;}
+  const bx=440-s*30,by=480-c*30;O.push(mkShape('block',bx,by,{rot:-th/DEG,label:'m',ls:'math',lp:'top',lsz:20}));
+  const vc=[440-c*125-s*58,480+s*125-c*58];O.push(mkLine('arrow',vc[0]+c*38,vc[1]-s*38,vc[0]-c*38,vc[1]+s*38,{stroke:'#64748b',sw:1.6}));
+  O.push(mkText('v (ไถลลง)',vc[0]-44,vc[1]-22,{size:14,color:'#475569'}));
+  O.push(mkText('แรงที่กระทำต่อกล่องบนพื้นเอียง',500,60,{size:26,bold:true}));
+  O.push(mkText('กล่องมวล m กำลังไถลลงตามพื้นเอียงขรุขระ (มีแรงเสียดทาน) ที่ทำมุม θ กับแนวระดับ',500,104,{size:17,color:'#334155'}));
+  const q=mkText('จงเขียนแรงทั้งหมดที่กระทำต่อกล่อง พร้อมบอกชื่อแรง',500,640,{size:17,color:'#1e3a8a'});q.show='q';O.push(q);
+  const mg=170,A=[];
+  const F=(dx,dy,len,col,lab,opt={})=>{const x2=bx+dx*len,y2=by+dy*len;A.push(mkLine('arrow',bx,by,x2,y2,Object.assign({stroke:col},opt)));
+    const lx=x2+(opt.tx||dx*20),ly=y2+(opt.ty||dy*20);A.push(mkText(lab,lx,ly,{size:opt.dash?15:19,font:'serif',italic:true,color:col}));};
+  F(0,1,mg,'#dc2626','mg',{ty:20,tx:22});
+  F(-s,-c,mg*c,'#2563eb','N');
+  F(c,-s,62,'#16a34a','f',{tx:16,ty:-14});
+  F(-c,s,mg*s,'#b45309','mg sinθ',{sw:1.6,dash:'dash',tx:-40,ty:8});
+  F(s,c,mg*c,'#b45309','mg cosθ',{sw:1.6,dash:'dash',tx:44,ty:6});
+  A.push(mkText('เส้นประ = องค์ประกอบของ mg',820,430,{size:14,color:'#b45309'}),
+    ...[['ตามแนวพื้นเอียง','ma = mg sinθ − f'],['ตั้งฉากพื้นเอียง','N = mg cosθ'],['แรงเสียดทานจลน์ (ขึ้นตามพื้น)','f = μ_k N']].flatMap(([t,e],k)=>[mkText(t,640,196+k*40,{size:15,color:'#475569',align:'left'}),mkText(e,840,196+k*40,{size:19,font:'serif',italic:true,align:'left'})]));
+  A.forEach(o=>{o.show='a';o.g='ans';});d.gnames={ans:'เฉลย'};O.push(...A);return d;}
+function T_series(){const d=newDoc();d.name='วงจรตัวต้านทานอนุกรม';d.w=1000;d.h=580;d.view='a';const O=d.objects;
+  /* ε = 12 V, R1 = 4 Ω, R2 = 6 Ω in series → R = 10 Ω, I = 1.2 A, V1 = 4.8 V, V2 = 7.2 V */
+  const E=12,R1=4,R2=6,R=R1+R2,I=E/R,f=v=>String(+v.toFixed(2));
+  const bat=mkShape('cell',220,300,{w:100,h:44,rot:90,label:`ε = ${E} V`,ls:'math',lp:'left',lsz:19});
+  const r1=mkShape('resistor',470,180,{w:100,h:44,label:`R_1 = ${R1} Ω`,ls:'math',lp:'top',lsz:19});
+  const r2=mkShape('resistor',720,300,{w:100,h:44,rot:90,label:`R_2 = ${R2} Ω`,ls:'math',lp:'right',lsz:19});
+  O.push(bat,r1,r2);
+  const W=(a,b,elbow)=>{const l=mkLine('wire',0,0,0,0,{elbow});l.a1={id:a[0].id,a:a[1]};l.a2={id:b[0].id,a:b[1]};return l;};
+  O.push(W([bat,'l'],[r1,'l'],'vh'),W([r1,'r'],[r2,'l'],'hv'),W([r2,'r'],[bat,'r'],'vh'));
+  O.push(mkText('วงจรตัวต้านทานอนุกรม',500,64,{size:26,bold:true}));
+  O.push(mkText(`ตัวต้านทาน R_1 = ${R1} Ω และ R_2 = ${R2} Ω ต่ออนุกรมกับแบตเตอรี่ ε = ${E} V (ไม่คิดความต้านทานภายใน)`,500,108,{size:17,color:'#334155'}));
+  const q=mkText('จงหาความต้านทานรวม กระแส I และความต่างศักย์คร่อม R_1 และ R_2',500,430,{size:17,color:'#1e3a8a'});q.show='q';O.push(q);
+  const A=[mkLine('arrow',270,150,360,150,{label:'I',sw:2,stroke:'#dc2626',lc:'#dc2626',lsz:19}),
+    mkText(`V_1 = ${f(I*R1)} V`,470,228,{size:16,color:'#7c3aed'}),mkText(`V_2 = ${f(I*R2)} V`,640,300,{size:16,color:'#7c3aed',align:'right'}),
+    mkText(`R_{รวม} = R_1 + R_2 = ${R} Ω\nI = ε / R_{รวม} = ${E}/${R} = ${f(I)} A\nV_1 = IR_1 = ${f(I*R1)} V ,  V_2 = IR_2 = ${f(I*R2)} V\nV_1 + V_2 = ${f(I*R1+I*R2)} V = ε  ✓`,500,465,{size:18,font:'serif',italic:true})];
+  A.forEach(o=>{o.show='a';o.g='ans';});d.gnames={ans:'เฉลย'};O.push(...A);return d;}
 function T_perov(){const d=newDoc();d.name='เพอรอฟสไกต์และวงฮิสเทอรีซิส';d.w=1000;d.h=560;const O=d.objects;
   O.push(mkShape('perovskite',190,270,{w:220,h:220,label:'ABO_3 (เพอรอฟสไกต์)',lp:'bottom',lsz:16}));
   const leg=[['#22c55e','A-site: Ba^{2+}, Ca^{2+}'],['#3b82f6','B-site: Ti^{4+}, Zr^{4+}'],['#ef4444','O^{2−}']];
@@ -1855,7 +1881,7 @@ function T_perov(){const d=newDoc();d.name='เพอรอฟสไกต์แ
   O.push(mkText('E_c',892,300,{size:16,font:'serif',italic:true,color:'#2563eb',align:'left'}));
   O.push(mkText('โครงสร้างเพอรอฟสไกต์และสมบัติเฟร์โรอิเล็กทริก',500,64,{size:26,bold:true}));return d;}
 function T_blank(){return newDoc();}
-const TPL=[['การเกิดภาพจากเลนส์นูน','ทัศนศาสตร์ · รังสีหลัก 3 เส้น',T_lens],['วงจร RC อนุกรม','วงจรไฟฟ้า · สายไฟเชื่อมขั้วอัตโนมัติ',T_rc],['แรงบนพื้นเอียง','กลศาสตร์ · แผนภาพวัตถุอิสระ',T_incline],['เพอรอฟสไกต์ & P–E loop','วัสดุเฟร์โรอิเล็กทริก',T_perov],['แผ่นงานว่าง','เริ่มต้นใหม่',T_blank,'shared']];
+const TPL=[['การเกิดภาพจากเลนส์นูน','ทัศนศาสตร์ · รังสีหลัก 3 เส้น',T_lens],['แรงบนพื้นเอียง','กลศาสตร์ · แผนภาพวัตถุอิสระ (FBD)',T_incline],['วงจรตัวต้านทานอนุกรม','วงจรไฟฟ้า · R₁ R₂ อนุกรม',T_series],['วงจร RC อนุกรม','วงจรไฟฟ้า · สายไฟเชื่อมขั้วอัตโนมัติ',T_rc],['เพอรอฟสไกต์ & P–E loop','วัสดุเฟร์โรอิเล็กทริก',T_perov],['แผ่นงานว่าง','เริ่มต้นใหม่',T_blank,'shared']];
 function docThumb(d){const save=doc;doc=d;resolveAnchors();const inner=d.objects.map(o=>objSVG(o,true)).join('');doc=save;return `<svg viewBox="0 0 ${d.w} ${d.h}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;}
 let tplSubj=null;
 function openTpl(subj){tplSubj=subj||tplSubj||libSubj;const tabs=`<div class="tabs">${SUBJ.map(([k,n])=>`<button data-ts="${k}" class="${tplSubj===k?'on':''}">${n} (${TPL.filter(t=>(t[3]||'phys')===k).length})</button>`).join('')}</div>`;
@@ -1888,19 +1914,19 @@ document.addEventListener('DOMContentLoaded',()=>{const t=document.getElementByI
 
 </script>
 <!-- Subject modules (loaded after the core; the editor still works if a module fails to load) -->
-<script src="js/elements.js?v=2026.12.03-2"></script>
-<script src="js/chemistry.js?v=2026.12.03-2"></script>
-<script src="js/chemistry-lab.js?v=2026.12.03-2"></script>
-<script src="js/chemistry-templates.js?v=2026.12.03-2"></script>
-<script src="js/biology.js?v=2026.12.03-2"></script>
-<script src="js/biology-body.js?v=2026.12.03-2"></script>
-<script src="js/biology-tools.js?v=2026.12.03-2"></script>
-<script src="js/biology-templates.js?v=2026.12.03-2"></script>
-<script src="js/astronomy.js?v=2026.12.03-2"></script>
-<script src="js/astronomy-tools.js?v=2026.12.03-2"></script>
-<script src="js/astronomy-templates.js?v=2026.12.03-2"></script>
-<script src="js/physics-templates.js?v=2026.12.03-2"></script>
-<script src="js/taxonomy.js?v=2026.12.03-2"></script>
-<script src="js/workbench.js?v=2026.12.03-2"></script>
+<script src="js/elements.js?v=2026.12.03-3"></script>
+<script src="js/chemistry.js?v=2026.12.03-3"></script>
+<script src="js/chemistry-lab.js?v=2026.12.03-3"></script>
+<script src="js/chemistry-templates.js?v=2026.12.03-3"></script>
+<script src="js/biology.js?v=2026.12.03-3"></script>
+<script src="js/biology-body.js?v=2026.12.03-3"></script>
+<script src="js/biology-tools.js?v=2026.12.03-3"></script>
+<script src="js/biology-templates.js?v=2026.12.03-3"></script>
+<script src="js/astronomy.js?v=2026.12.03-3"></script>
+<script src="js/astronomy-tools.js?v=2026.12.03-3"></script>
+<script src="js/astronomy-templates.js?v=2026.12.03-3"></script>
+<script src="js/physics-templates.js?v=2026.12.03-3"></script>
+<script src="js/taxonomy.js?v=2026.12.03-3"></script>
+<script src="js/workbench.js?v=2026.12.03-3"></script>
 </body>
 </html>
