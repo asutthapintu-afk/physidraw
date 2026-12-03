@@ -273,3 +273,8 @@ main{grid-template-columns:240px 1fr 272px}
 #props .row input[type=range]{min-width:0;flex:1 1 auto;width:auto}#props .row .val{flex:none;min-width:34px;text-align:right}
 @media (pointer:coarse){.toolrow .seg2,.toolrow .stylesw,.qahint{height:40px}}
 @media (max-width:760px){.brand div{display:none}.docbox{flex:1 1 auto;min-width:0;height:36px;padding:0 8px}.docbox svg{display:none}}
+/* library tiles: one picture frame for every item */
+.item svg{width:100%;height:66px;margin:0 0 6px;display:block;overflow:visible}
+.item{background:#fff;border-color:#e6e9f2}
+.item:hover{border-color:var(--acc3);box-shadow:0 4px 14px rgba(23,35,59,.08)}
+.item.on{border-color:var(--acc);background:var(--acc2)}

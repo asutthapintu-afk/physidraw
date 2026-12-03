@@ -313,6 +313,10 @@ $('#q').placeholder='ค้นหาอุปกรณ์ (ไทย/อัง�
 const rp=renderPanel;renderPanel=function(){rp.apply(this,arguments);const o=sel.length===1?selObjs()[0]:null;const ph=$('#props .ph');if(!ph)return;
   if(o&&o.type==='shape'&&DEF[o.key]&&!ph.querySelector('.phthumb')){let t='';try{t=thumb(DEF[o.key]);}catch(e){}ph.insertAdjacentHTML('afterbegin',`<div class="phthumb">${t}</div>`);}};
 
+/* ---------- library thumbnails: every item framed the same way (3:2 tile, equal margin, equal line weight) ---------- */
+thumb=function(d){const A=1.5,m=Math.max(d.w,d.h)*.09+3;let w=d.w+2*m,h=d.h+2*m,vw=w/h>A?w:h*A;vw=Math.max(vw,54);const vh=vw/A;
+  const px=112/vw,sw=1.7/px*((d.sw||2)/2);let b='';try{b=d.draw({s:d.stroke,f:d.fill,sw,lv:d.lv,liq:d.liq,tag:d.tag});}catch(e){}
+  return `<svg viewBox="${R2(d.w/2-vw/2)} ${R2(d.h/2-vh/2)} ${R2(vw)} ${R2(vh)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${b}</svg>`;};
 buildSubj();buildRail();
 window.__wb.loadTpl=loadTpl;window.__wb.fitToolrow=fitToolrow;
 })();
