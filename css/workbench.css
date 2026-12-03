@@ -188,3 +188,14 @@ body.focus #lib,body.focus #side{visibility:hidden;overflow:hidden;border:none}
 .tcard .tcat{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--acc);background:var(--acc2);border-radius:6px;padding:1px 7px}
 .tcard .qa{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:600;color:#0f766e;background:#e6f6f3;border-radius:6px;padding:1px 7px}
 .ledit code{background:var(--hover);border-radius:4px;padding:0 4px;font-size:11.5px}
+/* touch screens (iPad): header controls get finger-sized targets */
+@media (pointer:coarse){
+  header .btn,header .ib,.seg2,.stylesw,#btnCopyMore{height:42px}
+  header .ib{width:42px}
+  #btnCopyMore{width:38px}
+  .seg2 button,.stylesw button{padding:0 13px}
+  header{gap:6px}
+}
+/* the name chip must not swallow taps meant for objects underneath it — only its button is interactive */
+.selchip{pointer-events:none}
+.selchip button{pointer-events:auto}

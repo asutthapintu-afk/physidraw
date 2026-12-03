@@ -13,14 +13,20 @@ function loadFontCSS(){if(fontCSS)return fontCSS;if(location.protocol==='file:')
     return `@font-face{font-family:'IBM Plex Sans Thai';font-weight:${w};font-style:normal;src:url(data:font/woff2;base64,${btoa(b)}) format('woff2');unicode-range:${ur}}`;}))).then(a=>a.join('')).catch(()=>'');return fontCSS;}
 function embedFonts(svg){if(!/<text/.test(svg))return Promise.resolve(svg);const t=new Promise(r=>setTimeout(()=>r(''),3000));
   return Promise.race([loadFontCSS(),t]).then(css=>css?svg.replace(/(<svg[^>]*>)/,`$1<defs><style>${css}</style></defs>`):svg);}
-const rawToPng=svgToPng;svgToPng=(svg,w,h,scale)=>embedFonts(svg).then(s=>rawToPng(s,w,h,scale));
+/* tag PNGs with their resolution (96 dpi × scale) so PowerPoint / Word paste them at the diagram's natural size instead of a giant 72-dpi picture */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32=u=>{let c=0xffffffff;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;};
+function withDpi(blob,dpi){return blob.arrayBuffer().then(buf=>{const u=new Uint8Array(buf);if(u.length<33||u[12]!==73||u[13]!==72)return blob;/* IHDR first */
+  const ppm=Math.round(dpi/0.0254),ch=new Uint8Array(21),dv=new DataView(ch.buffer);dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;dv.setUint32(17,crc32(ch.subarray(4,17)));
+  const out=new Uint8Array(u.length+21);out.set(u.subarray(0,33),0);out.set(ch,33);out.set(u.subarray(33),54);return new Blob([out],{type:'image/png'});}).catch(()=>blob);}
+const rawToPng=svgToPng;svgToPng=(svg,w,h,scale)=>embedFonts(svg).then(s=>rawToPng(s,w,h,scale)).then(r=>withDpi(r.blob,96*scale).then(b=>Object.assign(r,{blob:b})));
 setTimeout(loadFontCSS,1200);
 
 function flash(btn,txt){if(!btn)return;const l=btn.querySelector('.lbl');if(!l)return;const o=l.textContent;l.textContent=txt;btn.classList.add('done');setTimeout(()=>{l.textContent=o;btn.classList.remove('done');},1600);}
 /* Copy what the board shows (question/answer view, colour/mono) — never selection boxes or tools */
 function copyImage(){if(!doc.objects.length){toast('ยังไม่มีอะไรบนแผ่นงานให้คัดลอก');return;}
   const{svg,w,h}=buildSVG(ex.area,ex.bg);const p=svgToPng(svg,w,h,ex.scale).then(r=>r.blob);
-  if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(()=>{toast(`คัดลอกภาพ${modeName()}แล้ว — กด ⌘V / Ctrl+V ใน PowerPoint หรือ Word`);flash($('#btnCopy'),'คัดลอกแล้ว ✓');})
+  if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(()=>{toast(`คัดลอกภาพแล้ว${modeName()} — กด ⌘V / Ctrl+V ใน PowerPoint หรือ Word`);flash($('#btnCopy'),'คัดลอกแล้ว ✓');})
     .catch(()=>p.then(b=>{directDownload(fname('png'),b);toast('เบราว์เซอร์นี้ไม่อนุญาตให้คัดลอกรูป จึงดาวน์โหลดเป็นไฟล์ PNG แทน');}));}
   else p.then(b=>{directDownload(fname('png'),b);toast('เบราว์เซอร์นี้คัดลอกรูปไม่ได้ จึงดาวน์โหลดเป็นไฟล์ PNG แทน');});}
 const modeName=()=>{const q=hasQA()?((doc.view||'a')==='q'?'โจทย์':'เฉลย'):'';const m=toneNow()==='mono'?'ขาวดำ':'';return [q,m].filter(Boolean).length?' ('+[q,m].filter(Boolean).join(' · ')+')':'';};
@@ -57,16 +63,22 @@ const countIn=c=>LIB.filter(d=>!d.legacy&&(d.cat===c||(d.also&&d.also.includes(c
 buildChips=function(){const sel_=$('#catSel');if(!sel_)return;const cats=subjCats();const subjName=(SUBJ.find(s=>s[0]===libSubj)||[])[1]||'';
   sel_.innerHTML=`<option value="all">ทุกหมวดใน${subjName}</option>`+cats.map(([c,n])=>`<option value="${c}">${n} (${countIn(c)})</option>`).join('');
   if(libFilter!=='all'&&!cats.some(c=>c[0]===libFilter))libFilter='all';sel_.value=libFilter;};
-$('#catSel').addEventListener('change',e=>{libFilter=e.target.value;buildLib();$('#libbody').scrollTop=0;});
+$('#catSel').addEventListener('change',e=>{libFilter=e.target.value;rememberCat();buildLib();$('#libbody').scrollTop=0;});
 const baseBuildLib=buildLib;buildLib=function(){baseBuildLib.apply(this,arguments);const q=($('#q').value||'').trim();const s=$('#catSel');if(s&&s.value!==libFilter)s.value=libFilter;
   if(!q&&libFilter!=='all'){const subj=(SUBJ.find(s=>s[0]===libSubj)||[])[1]||'';const cat=(CATS.find(c=>c[0]===libFilter)||[])[1]||'';$('#libbody').insertAdjacentHTML('afterbegin',`<div class="crumb"><b>${esc(subj)}</b>›<b>${esc(cat)}</b><button data-allcats>ดูทุกหมวด</button></div>`);}};
-$('#libbody').addEventListener('click',e=>{if(e.target.closest('[data-allcats]')){libFilter='all';buildChips();buildLib();}},true);
-function jumpLib(subj,cat){libSubj=subj;try{libStore.subj=subj;saveLibStore();}catch(e){}libFilter=cat||'all';$('#q').value='';buildSubj();buildChips();buildLib();$('#libbody').scrollTop=0;}
+$('#libbody').addEventListener('click',e=>{if(e.target.closest('[data-allcats]')){libFilter='all';rememberCat();buildChips();buildLib();}},true);
+$('#subj').addEventListener('click',e=>{if(e.target.closest('[data-s]'))setTimeout(rememberCat,0);});
+/* the library remembers the last subject + category the user looked at (libStore.subj / libStore.cat) */
+function rememberCat(){libStore.subj=libSubj;libStore.cat=libFilter;try{saveLibStore();}catch(e){}}
+window.rememberCat=rememberCat;
+function jumpLib(subj,cat,keep=true){libSubj=subj;libFilter=cat||'all';if(keep)rememberCat();$('#q').value='';buildSubj();buildChips();buildLib();$('#libbody').scrollTop=0;}
 window.jumpLib=jumpLib;
 function dominantCat(d){const n={};d.objects.forEach(o=>{if(o.type!=='shape'||!DEF[o.key])return;const c=DEF[o.key].cat;if(!c||catSubj(c)==='shared')return;n[c]=(n[c]||0)+1;});let best=null;for(const c in n)if(!best||n[c]>n[best])best=c;return best;}
 let tplPicked=null;$('#tgrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');tplPicked=b?TPL[+b.dataset.t]:null;},true);
-window.afterDocLoad=function(kind){if(kind==='template'&&tplPicked){doc.tpl=tplPicked[0];queueSave();}const c=dominantCat(doc);if(c)jumpLib(catSubj(c),c);updQA();if(hasQA())setTimeout(()=>tip('แผนภาพนี้มีมุมมอง “โจทย์ / เฉลย” — สลับได้ที่แถบด้านบน'),400);};
-const baseOpenJson=openJsonFile;openJsonFile=function(f){baseOpenJson(f);setTimeout(()=>{updQA();},300);};
+window.afterDocLoad=function(kind){const c=dominantCat(doc);if(kind==='template'&&tplPicked){doc.tpl=tplPicked[0];if(c)doc.tplCat=c;queueSave();}if(c)jumpLib(catSubj(c),c);updQA();if(hasQA())setTimeout(()=>tip('แผนภาพนี้มีมุมมอง “โจทย์ / เฉลย” — สลับได้ที่แถบด้านบน'),400);};
+/* a saved project that knows its template's category opens the library there; older files simply open as before */
+const validCat=c=>!!c&&CATS.some(x=>x[0]===c);
+const baseOpenJson=openJsonFile;openJsonFile=function(f){const n0=doc;baseOpenJson(f);let k=0;const t=setInterval(()=>{if(doc!==n0||++k>40){clearInterval(t);updQA();if(doc!==n0&&validCat(doc.tplCat))jumpLib(catSubj(doc.tplCat),doc.tplCat);}},50);};
 
 /* ================= tool rail: common tools first, specialised tools in named groups ================= */
 const GROUPS=[['light','รังสีแสง',[['ray','รังสีแสง'],['dashed','เส้นประ / แกนมุขสำคัญ'],['double','ลูกศรบอกระยะ']]],
@@ -101,9 +113,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 /* remember which folded sections are open while the panel re-renders */
 $('#props').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.adv'))ADVOPEN[d.dataset.adv]=d.open;},true);
 
-/* first paint */
-document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>{buildRail();buildChips();buildLib();updQA();},0);});
-if(document.readyState!=='loading')setTimeout(()=>{buildRail();buildChips();buildLib();updQA();},0);
+/* first paint: restore the category the user chose last; if none was saved, use the open work's template category */
+let painted=false;
+function firstPaint(){if(painted)return;painted=true;
+  const sv=libStore.cat;
+  if(sv&&(sv==='all'||sv==='_fav'||validCat(sv))){const subj=libStore.subj&&SUBJ.some(s=>s[0]===libStore.subj)?libStore.subj:libSubj;libSubj=validCat(sv)&&catSubj(sv)!=='shared'?catSubj(sv):subj;libFilter=sv;}
+  else{const c=validCat(doc&&doc.tplCat)?doc.tplCat:(doc&&doc.tpl?dominantCat(doc):null);if(c){libSubj=catSubj(c);libFilter=c;}}
+  buildSubj();buildRail();buildChips();buildLib();updQA();}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(firstPaint,0));
+if(document.readyState!=='loading')setTimeout(firstPaint,0);
 
 
 /* ====================================================================================
