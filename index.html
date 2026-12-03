@@ -2,15 +2,13 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="physidraw-build" content="2026.11.29-2">
+<meta name="physidraw-build" content="2026.12.03-1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PhysiDraw — วาดไดอะแกรมฟิสิกส์</title>
 <meta name="description" content="PhysiDraw — เว็บวาดไดอะแกรมฟิสิกส์ วงจรไฟฟ้า ทัศนศาสตร์ กลศาสตร์ และเครื่องมือวิทยาศาสตร์ ส่งออก PNG/SVG">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.2' fill='none' stroke='white' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.2' fill='none' stroke='white' stroke-width='1.6' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.2' fill='none' stroke='white' stroke-width='1.6' transform='rotate(120 16 16)'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23fde047'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --bg:#eef0f4; --panel:#ffffff; --line:#e3e6ec; --line2:#d3d8e0;
@@ -283,27 +281,28 @@ footer .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:in
 @media (max-width:860px){#btnMore{display:inline-grid!important}}
 @media (pointer:coarse){.lr{height:42px}.lr .li{width:32px;height:32px}.lr .hd{width:26px}}
 </style>
+<link rel="stylesheet" href="css/workbench.css?v=2026.12.03-1">
 </head>
 <body>
 <div id="app">
 <header>
   <div class="brand">
     <svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#4f46e5"/><ellipse cx="16" cy="16" rx="11" ry="4.2" fill="none" stroke="#fff" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="11" ry="4.2" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="11" ry="4.2" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.4" fill="#fde047"/></svg>
-    <div><b>PhysiDraw</b><small>วาดไดอะแกรมฟิสิกส์</small></div>
+    <div><b>PhysiDraw</b><small>โต๊ะวาดแผนภาพวิทยาศาสตร์</small></div>
   </div>
+  <input class="docname" id="docname" value="ไดอะแกรมใหม่" title="ชื่อแผนภาพ (ใช้เป็นชื่อไฟล์)">
+  <div class="hgroup"><button class="ib" id="undo" title="เลิกทำ (Ctrl+Z)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button class="ib" id="redo" title="ทำซ้ำ (Ctrl+Shift+Z)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button></div>
   <div class="sep"></div>
-  <input class="docname" id="docname" value="ไดอะแกรมใหม่" title="ชื่อไฟล์">
+  <button class="btn ghost" id="btnFile" title="แผ่นงานใหม่ · เปิดไฟล์ · บันทึกไฟล์"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span class="lbl">ไฟล์</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="btn ghost" id="btnTpl" title="เปิดแม่แบบ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">แม่แบบ</span></button>
   <div class="grow"></div>
-  <button class="ib" id="undo" title="เลิกทำ (Ctrl+Z)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
-  <button class="ib" id="redo" title="ทำซ้ำ (Ctrl+Shift+Z)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
-  <div class="sep"></div>
-  <button class="btn ghost hide-sm" id="btnTpl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>แม่แบบ</button>
-  <button class="btn ghost hide-sm" id="btnImg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>แทรกรูป</button>
-  <button class="btn ghost hide-sm" id="btnOpen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-8l-2-3H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1z"/></svg>เปิดไฟล์</button>
-  <button class="btn hide-sm" id="btnNew">ใหม่</button>
-  <div class="stylesw hide-sm" id="styleSw" title="รูปแบบการแสดงผล"><button data-st="color" class="on">สี</button><button data-st="mono">ขาวดำ</button></div>
-  <button class="btn pri" id="btnExport"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>ส่งออก</button>
+  <div class="seg2" id="qaSw" hidden title="สลับมุมมองโจทย์ / เฉลย — ภาพที่คัดลอกและส่งออกจะเป็นแบบที่เห็น"><button data-qa="q">โจทย์</button><button data-qa="a">เฉลย</button></div>
+  <div class="stylesw" id="styleSw" title="สีหรือขาวดำ — ใช้กับภาพที่คัดลอกและส่งออกด้วย"><button data-st="color" class="on">สี</button><button data-st="mono">ขาวดำ</button></div>
+  <button class="btn ghost" id="btnFocus" title="ขยายพื้นที่วาด — พับแผงข้างและซูมพอดี (กดอีกครั้งเพื่อกลับ)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">ขยายพื้นที่วาด</span></button>
+  <button class="btn" id="btnExport" title="ส่งออกไฟล์ PNG / SVG"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="lbl">ส่งออก</span></button>
+  <button class="btn pri" id="btnCopy" title="คัดลอกภาพไปวางใน PowerPoint / Word (Ctrl+Shift+C)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="lbl">คัดลอกภาพ</span></button>
   <button class="ib show-sm" id="btnMore" title="เมนูเพิ่มเติม"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  <div class="hidden-ctl"><button class="btn ghost hidden-ctl" id="btnImg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>แทรกรูป</button><button class="btn ghost hidden-ctl" id="btnOpen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-8l-2-3H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1z"/></svg>เปิดไฟล์</button><button class="btn" id="btnNew">ใหม่</button></div>
   <input type="file" id="fileJson" accept=".json,application/json" hidden>
   <input type="file" id="fileImg" accept="image/*" hidden>
 </header>
@@ -317,7 +316,8 @@ footer .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:in
         <input id="q" placeholder="ค้นหา ไทย/อังกฤษ เช่น บีกเกอร์, resistor">
       </div>
       <div class="subjs" id="subj"></div>
-      <div class="chips" id="chips"></div>
+      <div class="catrow"><select id="catSel" aria-label="เลือกหมวดอุปกรณ์"></select></div>
+      <div class="chips" id="chips" hidden></div>
     </div>
     <div class="libbody" id="libbody"></div>
   </aside>
@@ -364,7 +364,7 @@ footer .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:in
   <span class="grow"></span>
   <span id="stCount"></span>
   <span id="stPos"></span>
-  <span id="buildTag" title="เวอร์ชันของโปรแกรม" style="color:var(--faint)">v2026.11.29-2</span>
+  <span id="buildTag" title="เวอร์ชันของโปรแกรม" style="color:var(--faint)">v2026.12.03-1</span>
 </footer>
 <nav id="mnav">
   <button data-sheet="lib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>คลังภาพ</span></button>
@@ -1065,7 +1065,7 @@ function lineSVG(o,exp){if(o.kind==='measure')return measureSVG(o,exp);if(LINEKI
     const m=o.ls==='math';s+=`<g transform="translate(${R2(g.lab[0]+nx*k)} ${R2(g.lab[1]+ny*k)})">${textLines(o.label,o.lsz||18,o.lc||o.stroke,{serif:m,italic:m})}</g>`;}
   return s;}
 function textSVG(o,exp){const b=textBox(o);return `<g transform="translate(${R2(o.x)} ${R2(o.y)}) rotate(${R2(o.rot||0)})">${exp?'':`<rect x="${R2(b.x-4)}" y="${R2(b.y-2)}" width="${R2(b.w+8)}" height="${R2(b.h+4)}" fill="transparent"/>`}<g class="tb">${textLines(o.text,o.size,o.color,{serif:o.font==='serif',bold:o.bold,italic:o.italic,align:o.align})}</g></g>`;}
-function objSVG(o,exp){if(o.hide)return '';const op=o.op!==undefined&&o.op<1?` opacity="${o.op}"`:'';let inner='';
+function objSVG(o,exp){if(o.hide||!qaVisible(o))return '';const op=o.op!==undefined&&o.op<1?` opacity="${o.op}"`:'';let inner='';
   if(o.type==='shape')inner=shapeSVG(o,exp)+boxLabel(o);else if(o.type==='image')inner=imageSVG(o)+boxLabel(o);else if(o.type==='line')inner=lineSVG(o,exp);else if(o.type==='text')inner=textSVG(o,exp);else if(o.type==='graph')inner=graphSVG(o)+boxLabel(o);else if(o.type==='angle')inner=angleSVG(o,exp);else if(TYPES[o.type]){try{inner=TYPES[o.type].svg(o,exp)+(TYPES[o.type].box&&!TYPES[o.type].noLabel?boxLabel(o):'');}catch(e){inner='';}}
   return exp?`<g${op}>${inner}</g>`:`<g data-id="${o.id}"${op}>${inner}</g>`;}
 
@@ -1075,6 +1075,9 @@ function monoize(svg){
   /* wide strokes (tubes, vessels, sticks) behave like filled areas: keep their tone instead of turning solid black */
   svg=svg.replace(/<(?:path|line|polyline|circle|ellipse|rect)\b[^>]*>/g,tag=>{const w=tag.match(/stroke-width="([\d.]+)"/);if(!w||+w[1]<3.5)return tag;
     return tag.replace(/stroke="(#[0-9a-fA-F]{3,6})"/,(m,c)=>{const L=lum(c);return L<.3?'stroke="#000000"':L<.82?'stroke="mono-grey"':m;});});
+  /* solid marks drawn in a line's own colour (arrowheads, dots) are ink, not area fills: print them black */
+  const ink=new Set();svg.replace(/stroke="(#[0-9a-fA-F]{3,6})"/g,(m,c)=>{ink.add(c.toLowerCase());return m;});
+  svg=svg.replace(/<(?:path|circle|polygon|ellipse)\b[^>]*>/g,tag=>{if(/stroke="#/.test(tag))return tag;return tag.replace(/fill="(#[0-9a-fA-F]{3,6})"/,(m,c)=>ink.has(c.toLowerCase())&&lum(c)<.82?'fill="#000000"':m);});
   svg=svg.replace(/<text\b[^>]*>/g,t=>t.replace(/fill="(#[0-9a-fA-F]{3,6})"/,(m,c)=>lum(c)>.92?m:'fill="#000000"'));
   svg=svg.replace(/stroke="(#[0-9a-fA-F]{3,6})"/g,(m,c)=>lum(c)>.92?m:'stroke="#000000"');
   svg=svg.replace(/fill="(#[0-9a-fA-F]{3,6})"/g,(m,c)=>{const L=lum(c);return 'fill="'+(L<.3?'#000000':L<.82?'#d4d4d4':'#ffffff')+'"';});
@@ -1205,7 +1208,7 @@ function cursorFor(sx,sy,r){const ang=((Math.atan2(sy,sx)/DEG+r)%180+180)%180;co
 let saveT=null;
 function commit(){const s=JSON.stringify(doc);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>150)hist.shift();hi=hist.length-1;updUndo();queueSave();}
 function updUndo(){$('#undo').disabled=hi<=0;$('#redo').disabled=hi>=hist.length-1;}
-function restore(s){doc=JSON.parse(s);sel=sel.filter(id=>byId(id));if(isoGroup&&!groupMembers(isoGroup).length)isoGroup=null;$('#docname').value=doc.name||'';syncStyleSw();render();renderPanel();queueSave();}
+function restore(s){const v0=doc.view;doc=JSON.parse(s);if(v0)doc.view=v0;sel=sel.filter(id=>byId(id));if(isoGroup&&!groupMembers(isoGroup).length)isoGroup=null;$('#docname').value=doc.name||'';syncStyleSw();render();renderPanel();queueSave();}
 function undo(){if(hi>0){hi--;restore(hist[hi]);updUndo();}}
 function redo(){if(hi<hist.length-1){hi++;restore(hist[hi]);updUndo();}}
 function queueSave(){clearTimeout(saveT);$('#saveState').textContent='กำลังบันทึก…';saveT=setTimeout(()=>{try{localStorage.setItem('physidraw.v1',JSON.stringify({doc,ui}));$('#saveState').textContent='บันทึกอัตโนมัติแล้ว';}catch(e){$('#saveState').textContent='บันทึกในเบราว์เซอร์ไม่ได้ — ใช้ “ส่งออก → .json” เพื่อเก็บงาน';}},400);}
@@ -1222,7 +1225,7 @@ function viewCenter(){const r=stage.getBoundingClientRect();return {x:(r.width/2
 
 /* ---------- selection & tools ---------- */
 function select(ids){sel=ids;render();renderPanel();}
-function setTool(t){tool=t;stage.classList.remove('t-hand','t-draw','t-text');if(t==='hand')stage.classList.add('t-hand');else if(t==='text')stage.classList.add('t-text');else if(LP[t]||t==='angle')stage.classList.add('t-draw');
+function setTool(t){tool=t;if(window.railSync)setTimeout(()=>railSync(t),0);stage.classList.remove('t-hand','t-draw','t-text');if(t==='hand')stage.classList.add('t-hand');else if(t==='text')stage.classList.add('t-text');else if(LP[t]||t==='angle')stage.classList.add('t-draw');
   document.querySelectorAll('#rail .ib').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));
   const hints={select:'คลิกเพื่อเลือก · ลากพื้นที่ว่างเพื่อเลือกหลายชิ้น · Shift+คลิก เพิ่มการเลือก',hand:'ลากเพื่อเลื่อนมุมมอง (หรือกด Space ค้างไว้)',text:'คลิกบนแผ่นงานเพื่อวางข้อความ'};
   if(t==='angle'){$('#stHint').textContent='วัดมุม: คลิกที่จุดยอดมุม แล้วลากไปตามแขนข้างหนึ่ง · แขนอีกข้างเริ่มเป็นแนวนอน ลากจุดปลายเพื่อปรับ';renderOverlay();return;}
@@ -1254,6 +1257,7 @@ function align(kind){const objs=selObjs();if(objs.length<2)return;const U=unionB
     bs.forEach((e,i)=>{const t=c0+(c1-c0)*i/(n-1),c=(e.b[k]+e.b[K])/2;moveObj(e.o,k==='x'?t-c:0,k==='y'?t-c:0);detach(e.o);});}
   else bs.forEach(({o,b})=>{let dx=0,dy=0;if(kind==='l')dx=U.x-b.x;if(kind==='r')dx=U.X-b.X;if(kind==='c')dx=(U.x+U.X)/2-(b.x+b.X)/2;if(kind==='t')dy=U.y-b.y;if(kind==='b')dy=U.Y-b.Y;if(kind==='m')dy=(U.y+U.Y)/2-(b.y+b.Y)/2;moveObj(o,dx,dy);detach(o);});
   render();renderPanel();commit();}
+const qaVisible=o=>!o.show||o.show===(doc.view||'a');
 function detach(o){if(o.type!=='line')return;const S=new Set(sel);for(const k of['a1','a2'])if(o[k]&&!S.has(o[k].id))delete o[k];}
 /* ---------- groups: members share o.g; the group moves, scales, rotates and reorders as one ---------- */
 let isoGroup=null;
@@ -1318,7 +1322,7 @@ stage.addEventListener('pointermove',e=>{
   case'pan':view.x=drag.vx+e.clientX-drag.sx;view.y=drag.vy+e.clientY-drag.sy;applyView();return;
   case'marq':{const m=$('#marq');const r=stage.getBoundingClientRect();const a=drag.start;const x=Math.min(a.x,P.x),y=Math.min(a.y,P.y),w=Math.abs(P.x-a.x),h=Math.abs(P.y-a.y);
     m.setAttribute('display','');m.setAttribute('x',x*view.z+view.x);m.setAttribute('y',y*view.z+view.y);m.setAttribute('width',w*view.z);m.setAttribute('height',h*view.z);
-    const hit=doc.objects.filter(o=>{if(o.lock||o.hide)return false;const b=aabb(o);return b.X>=x&&b.x<=x+w&&b.Y>=y&&b.y<=y+h;}).map(o=>o.id);sel=expandIds([...new Set([...drag.keep,...hit])]);renderOverlay();return;}
+    const hit=doc.objects.filter(o=>{if(o.lock||o.hide||!qaVisible(o))return false;const b=aabb(o);return b.X>=x&&b.x<=x+w&&b.Y>=y&&b.y<=y+h;}).map(o=>o.id);sel=expandIds([...new Set([...drag.keep,...hit])]);renderOverlay();return;}
   case'move':{const dx0=P.x-drag.start.x,dy0=P.y-drag.start.y;const o0=drag.origs[0];let rx,ry;
     if(isBox(o0)||o0.type==='text'){rx=o0.x;ry=o0.y;}else if(o0.type==='angle'){rx=o0.vx;ry=o0.vy;}else{rx=o0.x1;ry=o0.y1;}
     let dx=dx0,dy=dy0;if(e.shiftKey){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0;}
@@ -1446,6 +1450,7 @@ function multiPanel(objs){const one=isOneGroup(),gs=selGroups(),b=unionBox(objs)
    <div class="row"><span class="lab">พลิก</span>${SEGB([['gfh','ซ้าย ↔ ขวา'],['gfv','บน ↕ ล่าง']])}</div>
    <div class="hint">กรอบรวม ${Math.round(b.X-b.x)} × ${Math.round(b.Y-b.y)} px · ลากมุมกรอบเพื่อย่อ/ขยาย · ลากจุดกลมด้านบนเพื่อหมุน (Shift = ทีละ 15°)</div></div>
    <div class="sec"><h5>ลำดับชั้น (เลเยอร์)</h5><div class="row">${SEGB([['front','หน้าสุด','Shift+]'],['fwd','ขึ้น 1 ชั้น',']'],['bwd','ลง 1 ชั้น','['],['back','หลังสุด','Shift+[']])}</div></div>`;}
+function qaSec(o){return `<div class="sec"><h5>แสดงในมุมมอง</h5><div class="row">${segB('show',o.show||'',[['','โจทย์และเฉลย'],['q','เฉพาะโจทย์'],['a','เฉพาะเฉลย']])}</div><div class="hint">ส่วนที่ตั้งเป็น “เฉพาะเฉลย” จะซ่อนเมื่อสลับเป็นโจทย์ ทั้งบนกระดานและในภาพที่คัดลอก</div></div>`;}
 function renderPanel0(){const P=$('#props');const objs=selObjs();
   if(!objs.length){P.innerHTML=docPanel();return;}
   if(objs.length>1){P.innerHTML=multiPanel(objs)+`
@@ -1456,17 +1461,19 @@ function renderPanel0(){const P=$('#props');const objs=selObjs();
   const o=objs[0];let h='';
   if(TYPES[o.type]&&TYPES[o.type].panel){P.innerHTML=TYPES[o.type].panel(o);return;}
   if(o.type==='shape'||o.type==='image'){const d=DEF[o.key];
-    h+=`<div class="ph"><div class="ttl">${o.type==='image'?'รูปภาพ':esc(d.name)}<div class="sub">${o.type==='image'?'Image':esc(d.en)}</div></div>${ACTS}</div>
-    <div class="sec"><h5>ตำแหน่งและขนาด</h5><div class="row">${num('X','x',o.x)}${num('Y','y',o.y)}</div><div class="row">${num('W','w',o.w)}${num('H','h',o.h)}</div>
+    h+=`<div class="ph"><div class="ttl">${o.type==='image'?'รูปภาพ':esc(d.name)}<div class="sub">${o.type==='image'?'Image':esc(d.en)}</div></div>${ACTS}</div>`+(o.type==='shape'?labelSec(o,true):'')+`
+    <div class="sec"><h5>ขนาดและการหมุน</h5><div class="row">${num('กว้าง','w',o.w)}${num('สูง','h',o.h)}</div>
+    <div class="row"><span class="lab">หมุน</span><input type="range" min="-180" max="180" step="1" data-p="rot" value="${o.rot||0}"><span class="val">${Math.round(o.rot||0)}°</span></div>
     <div class="row">${num('↻','rot',o.rot||0,1)}<button class="ib" data-act="rot90" title="หมุน 90° (R)">${IC('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>')}</button><button class="ib ${o.fh?'on':''}" data-act="fh" title="พลิกซ้าย–ขวา">${IC('<path d="M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5"/>')}</button><button class="ib ${o.fv?'on':''}" data-act="fv" title="พลิกบน–ล่าง">${IC('<path d="M3 12h18M7 8l5-5 5 5M7 16l5 5 5-5"/>')}</button><button class="ib" data-act="resetsize" title="คืนขนาดเดิม">${IC('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')}</button></div></div>`;
     if(o.type==='shape')h+=`<div class="sec"><h5>สีและเส้น</h5>${colorRow('เส้น','stroke',o.stroke,PAL)}${colorRow('พื้น','fill',o.fill,FPAL)}
     <div class="row"><span class="lab">ความหนาเส้น</span><input type="range" min="0.5" max="8" step="0.25" data-p="sw" value="${o.sw}"><span class="val">${o.sw}</span></div>
     <div class="row"><span class="lab">ความทึบ</span><input type="range" min="0.1" max="1" step="0.05" data-p="op" value="${o.op??1}"><span class="val">${Math.round((o.op??1)*100)}%</span></div></div>`;
     else h+=`<div class="sec"><h5>รูปภาพ</h5><div class="row"><span class="lab">ความทึบ</span><input type="range" min="0.1" max="1" step="0.05" data-p="op" value="${o.op??1}"><span class="val">${Math.round((o.op??1)*100)}%</span></div><div class="hint">ลากมุมเพื่อย่อ/ขยาย (รักษาสัดส่วนอัตโนมัติ · Shift = ยืดอิสระ)</div></div>`;
     if(o.type==='shape')h+=liquidSec(o);
-    h+=labelSec(o,true);
+    h+=`<details class="adv" data-adv="pos" ${ADVOPEN.pos?'open':''}><summary>ตำแหน่งละเอียดและตัวเลือกขั้นสูง</summary><div class="sec"><h5>ตำแหน่ง</h5><div class="row">${num('X','x',o.x)}${num('Y','y',o.y)}</div></div>${qaSec(o)}</details>`;
+    if(o.type==='image')h+=labelSec(o,true);
   }else if(o.type==='line'){
-    h+=`<div class="ph"><div class="ttl">${LINE_NAME[o.kind]||'เส้น'}${o.kind==='measure'?' · '+fmtLen(Math.hypot(o.x2-o.x1,o.y2-o.y1)):''}<div class="sub">${o.kind==='measure'?'ตั้งมาตราส่วนได้ที่แผงแผ่นงาน (คลิกพื้นที่ว่าง)':'Connector'}</div></div>${ACTS}</div>
+    h+=`<div class="ph"><div class="ttl">${LINE_NAME[o.kind]||'เส้น'}${o.kind==='measure'?' · '+fmtLen(Math.hypot(o.x2-o.x1,o.y2-o.y1)):''}<div class="sub">${o.kind==='measure'?'ตั้งมาตราส่วนได้ที่แผงแผ่นงาน (คลิกพื้นที่ว่าง)':'Connector'}</div></div>${ACTS}</div>`+labelSec(o,false)+`
     ${LINEKINDS[o.kind]&&LINEKINDS[o.kind].panel?LINEKINDS[o.kind].panel(o):''}
     <div class="sec"><h5>ชนิดเส้น</h5><div class="row">${segB('kind',o.kind,[['straight','ตรง'],['elbow','มุมฉาก'],['curve','โค้ง'],['spring','สปริง'],['wave','คลื่น'],['measure','วัด']])}</div>
     ${o.kind==='elbow'?`<div class="row">${segB('elbow',o.elbow,[['hv','แนวนอน→ตั้ง'],['vh','แนวตั้ง→นอน']])}</div>`:''}
@@ -1477,8 +1484,7 @@ function renderPanel0(){const P=$('#props');const objs=selObjs();
     <div class="sec"><h5>สีและความหนา</h5>${colorRow('สี','stroke',o.stroke,PAL)}
     <div class="row"><span class="lab">ความหนา</span><input type="range" min="0.5" max="8" step="0.25" data-p="sw" value="${o.sw}"><span class="val">${o.sw}</span></div>
     <div class="row"><span class="lab">ความทึบ</span><input type="range" min="0.1" max="1" step="0.05" data-p="op" value="${o.op??1}"><span class="val">${Math.round((o.op??1)*100)}%</span></div></div>
-    <div class="sec"><h5>พิกัด</h5><div class="row">${num('x₁','x1',o.x1)}${num('y₁','y1',o.y1)}</div><div class="row">${num('x₂','x2',o.x2)}${num('y₂','y2',o.y2)}</div></div>`;
-    h+=labelSec(o,false);
+    <details class="adv" data-adv="pos" ${ADVOPEN.pos?'open':''}><summary>ตำแหน่งละเอียดและตัวเลือกขั้นสูง</summary><div class="sec"><h5>พิกัดปลายเส้น</h5><div class="row">${num('x₁','x1',o.x1)}${num('y₁','y1',o.y1)}</div><div class="row">${num('x₂','x2',o.x2)}${num('y₂','y2',o.y2)}</div></div>${qaSec(o)}</details>`;
   }else if(o.type==='graph'){
     h+=`<div class="ph"><div class="ttl">กราฟจากสูตร<div class="sub">Function plot</div></div>${ACTS}</div>
     <div class="sec"><h5>ฟังก์ชัน</h5>${(o.fns||[]).map((f,i)=>{const c=compileExpr(f.e);return `<div class="row"><span class="lab" style="min-width:24px;font-family:serif;font-style:italic">y =</span><input class="ti" style="flex:1" data-fn="${i}|e" value="${esc(f.e)}" placeholder="เช่น sin(x)"><input type="color" data-fn="${i}|c" value="${/^#[0-9a-f]{6}$/i.test(f.c)?f.c:'#2563eb'}"><button class="ib" data-act="rmfn:${i}" title="ลบเส้นนี้">✕</button></div>${c.err&&String(f.e).trim()?`<div class="hint" style="color:#dc2626;margin:-4px 0 6px">${esc(c.err)}</div>`:''}`;}).join('')}
@@ -1519,10 +1525,11 @@ function liquidSec(o){const d=DEF[o.key];if(!d||(!d.liquid&&!d.tagged))return ''
   if(d.liquid){const lv=o.lv??d.lv;h+=`<div class="row"><span class="lab">ระดับของเหลว</span><input type="range" min="0" max="1" step="0.01" data-p="lv" value="${lv}"><span class="val">${Math.round(lv*100)}%</span></div>${colorRow('สีของสาร','liq',o.liq??d.liq,LIQ)}`;}
   if(d.tagged)h+=`<div class="row"><label class="f"><span>ข้อความบนภาชนะ</span><input data-p="tag" value="${esc(o.tag??d.tag??'')}"></label></div>`;
   return h+'</div>';}
-function labelSec(o,box){const m=o.ls==='math';return `<div class="sec"><h5>ป้ายกำกับ</h5><input class="ti" data-p="label" id="fLabel" value="${esc(o.label||'')}" placeholder="${box?'เช่น R, 2 kg, เลนส์':'เช่น F, v_0, mg'}">${symBar()}
-  <div class="row" style="margin-top:8px">${box?segB('lp',o.lp,[['top','บน'],['bottom','ล่าง'],['left','ซ้าย'],['right','ขวา'],['center','กลาง']]):`<button class="btn" data-act="flipLabel" style="flex:1;height:28px">สลับด้านป้าย</button>`}</div>
+const ADVOPEN={};
+function labelSec(o,box){const m=o.ls==='math';return `<div class="sec"><h5>ป้ายกำกับ</h5><input class="ti" data-p="label" id="fLabel" value="${esc(o.label||'')}" placeholder="${box?'เช่น R, 2 kg, เลนส์นูน L₁':'เช่น F, v_0, mg'}">${symBar()}
+  <div class="row" style="margin-top:8px">${box?segB('lp',o.lp,[['top','บน'],['bottom','ล่าง'],['left','ซ้าย'],['right','ขวา'],['center','กลาง']]):`<button class="btn" data-act="flipLabel" style="flex:1;height:30px">สลับด้านป้าย</button>`}</div>
+  <div class="row"><span class="lab">ขนาดป้าย</span><input type="range" min="8" max="60" step="1" data-p="lsz" value="${o.lsz||16}"><span class="val">${o.lsz||16}</span></div>
   <div class="row">${segB('ls',o.ls,[['math','𝑥 สัญลักษณ์'],['text','ข้อความปกติ']])}</div>
-  <div class="row"><span class="lab">ขนาด</span><input type="range" min="8" max="60" step="1" data-p="lsz" value="${o.lsz||16}"><span class="val">${o.lsz||16}</span></div>
   ${colorRow('สีป้าย','lc',o.lc||'#111827',PAL.slice(0,10))}
   <div class="hint">ตัวห้อย <code>v_0</code> · ตัวยก <code>x^2</code> · ดับเบิลคลิกวัตถุเพื่อแก้ป้าย</div></div>`;}
 function docPanel(){const pres=[['A4L','A4 แนวนอน',1123,794],['A4P','A4 แนวตั้ง',794,1123],['169','สไลด์ 16:9',1280,720],['wide','กว้าง 1200×700',1200,700],['sq','จัตุรัส 1000×1000',1000,1000]];
@@ -1655,7 +1662,7 @@ function layDrop(){const d=layDrag;layDrag=null;if(!d||!d.target){renderLayers()
 $('#layers').addEventListener('pointerup',()=>{if(layDrag)layDrop();});$('#layers').addEventListener('pointercancel',()=>{layDrag=null;renderLayers();});
 
 /* ---------- mobile: bottom sheets, selection bar, more menu ---------- */
-const isMobile=()=>matchMedia('(max-width:760px)').matches;
+const isMobile=()=>matchMedia('(max-width:1100px)').matches;
 function openSheet(w){const lib=w==='lib',side=w==='props'||w==='layers';$('#lib').classList.toggle('open',lib);$('#side').classList.toggle('open',side);if(side)setSideTab(w);
   document.querySelectorAll('#mnav [data-sheet]').forEach(b=>b.classList.toggle('on',b.dataset.sheet===w));}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close-sheet]'))openSheet(null);});
@@ -1794,19 +1801,24 @@ function closeModals(){document.querySelectorAll('.modal.show').forEach(m=>m.cla
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModals();}));
 
 /* ---------- templates ---------- */
-function T_lens(){const d=newDoc();d.name='การเกิดภาพจากเลนส์นูน';d.w=1200;d.h=650;const O=d.objects;
-  O.push(mkLine('dashed',60,350,1140,350,{}));
-  O.push(mkShape('lens_convex',600,350,{w:40,h:300,label:'เลนส์นูน',lp:'top'}));
-  for(const[x,l]of[[240,'2F'],[420,'F'],[780,'F'],[960,'2F']])O.push(mkShape('focal_point',x,350,{label:l,lsz:17}));
-  O.push(mkShape('object_arrow',180,290,{w:20,h:120,label:'วัตถุ',lp:'top'}));
-  O.push(mkShape('object_arrow',915,395,{w:20,h:90,rot:180,label:'ภาพ',lp:'bottom'}));
-  O.push(mkLine('ray',180,230,600,230,{}),mkLine('ray',600,230,915,440,{}));
-  O.push(mkLine('ray',180,230,915,440,{stroke:'#2563eb'}));
-  O.push(mkLine('ray',180,230,600,440,{stroke:'#16a34a'}),mkLine('ray',600,440,915,440,{stroke:'#16a34a'}));
+function T_lens(){const d=newDoc();d.name='การเกิดภาพจากเลนส์นูน';d.w=1200;d.h=650;d.view='a';const O=d.objects;
+  /* f = 180 px, object at s = 420 px (beyond 2F): 1/s' = 1/f − 1/s → s' = 315 px, m = −s'/s = −0.75 */
+  const L=600,Y=350,f=180,s=420,h=120,sp=1/(1/f-1/s),m=-sp/s,xo=L-s,xi=L+sp,yt=Y-h,yi=Y-m*h;
+  O.push(mkLine('dashed',60,Y,1140,Y,{}));
+  O.push(mkShape('lens_convex',L,Y,{w:40,h:300,label:'เลนส์นูน',lp:'top'}));
+  for(const[x,l]of[[L-2*f,'2F'],[L-f,'F'],[L+f,'F'],[L+2*f,'2F']])O.push(mkShape('focal_point',x,Y,{label:l,lsz:17}));
+  O.push(mkShape('object_arrow',xo,Y-h/2,{w:20,h:h,label:'วัตถุ',lp:'top'}));
   O.push(mkText('การเกิดภาพจากเลนส์นูน (วัตถุอยู่ไกลกว่า 2F)',600,70,{size:26,bold:true}));
-  O.push(mkText('ภาพจริง หัวกลับ ขนาดเล็กกว่าวัตถุ',915,520,{size:16,color:'#475569'}));
   O.push(mkText('1/f = 1/s + 1/s\'',300,560,{size:20,font:'serif',italic:true,color:'#334155'}));
-  O.push(mkText('แกนมุขสำคัญ',1080,330,{size:13,color:'#64748b'}));return d;}
+  O.push(mkText('แกนมุขสำคัญ',1080,330,{size:13,color:'#64748b'}));
+  const q=mkText('จงเขียนรังสีอย่างน้อย 2 เส้นเพื่อหาตำแหน่ง ชนิด และขนาดของภาพ',600,600,{size:17,color:'#1e3a8a'});q.show='q';O.push(q);
+  const A=[mkShape('object_arrow',xi,Y+(yi-Y)/2,{w:20,h:Math.abs(yi-Y),rot:180,label:'ภาพ',lp:'bottom'}),
+    mkLine('ray',xo,yt,L,yt,{}),mkLine('ray',L,yt,xi,yi,{}),
+    mkLine('ray',xo,yt,xi,yi,{stroke:'#2563eb'}),
+    mkLine('ray',xo,yt,L,yi,{stroke:'#16a34a'}),mkLine('ray',L,yi,xi,yi,{stroke:'#16a34a'}),
+    mkText('ภาพจริง หัวกลับ ขนาดเล็กกว่าวัตถุ',xi,520,{size:16,color:'#475569'}),
+    mkText(`ภาพอยู่ระหว่าง F กับ 2F (s′ = ${(sp/f).toFixed(2)}f) · กำลังขยาย m = ${m.toFixed(2)}`,xi-30,548,{size:14,color:'#64748b'})];
+  A.forEach(o=>{o.show='a';o.g='ans';});d.gnames={ans:'เฉลย'};O.push(...A);return d;}
 function T_rc(){const d=newDoc();d.name='วงจร RC อนุกรม';d.w=1000;d.h=650;const O=d.objects;
   const bat=mkShape('cell',200,330,{rot:90,label:'ε',ls:'math',lp:'left',lsz:20});
   const sw=mkShape('switch_open',400,180,{label:'S',ls:'math',lp:'top',lsz:20});
@@ -1852,7 +1864,7 @@ function openTpl(subj){tplSubj=subj||tplSubj||libSubj;const tabs=`<div class="ta
   $('#tplTabs').innerHTML=tabs;$('#mTpl').classList.add('show');}
 $('#btnTpl').onclick=()=>openTpl(libSubj);
 $('#tplTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(b)openTpl(b.dataset.ts);});
-$('#tgrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;doc=TPL[+b.dataset.t][2]();tcache={};sel=[];$('#docname').value=doc.name;syncStyleSw();closeModals();render();renderPanel();fit();commit();});
+$('#tgrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;doc=TPL[+b.dataset.t][2]();tcache={};sel=[];$('#docname').value=doc.name;syncStyleSw();closeModals();render();renderPanel();fit();commit();if(window.afterDocLoad)afterDocLoad('template');});
 
 /* ---------- init ---------- */
 function init(){
@@ -1876,18 +1888,19 @@ document.addEventListener('DOMContentLoaded',()=>{const t=document.getElementByI
 
 </script>
 <!-- Subject modules (loaded after the core; the editor still works if a module fails to load) -->
-<script src="js/elements.js?v=2026.11.29-2"></script>
-<script src="js/chemistry.js?v=2026.11.29-2"></script>
-<script src="js/chemistry-lab.js?v=2026.11.29-2"></script>
-<script src="js/chemistry-templates.js?v=2026.11.29-2"></script>
-<script src="js/biology.js?v=2026.11.29-2"></script>
-<script src="js/biology-body.js?v=2026.11.29-2"></script>
-<script src="js/biology-tools.js?v=2026.11.29-2"></script>
-<script src="js/biology-templates.js?v=2026.11.29-2"></script>
-<script src="js/astronomy.js?v=2026.11.29-2"></script>
-<script src="js/astronomy-tools.js?v=2026.11.29-2"></script>
-<script src="js/astronomy-templates.js?v=2026.11.29-2"></script>
-<script src="js/physics-templates.js?v=2026.11.29-2"></script>
-<script src="js/taxonomy.js?v=2026.11.29-2"></script>
+<script src="js/elements.js?v=2026.12.03-1"></script>
+<script src="js/chemistry.js?v=2026.12.03-1"></script>
+<script src="js/chemistry-lab.js?v=2026.12.03-1"></script>
+<script src="js/chemistry-templates.js?v=2026.12.03-1"></script>
+<script src="js/biology.js?v=2026.12.03-1"></script>
+<script src="js/biology-body.js?v=2026.12.03-1"></script>
+<script src="js/biology-tools.js?v=2026.12.03-1"></script>
+<script src="js/biology-templates.js?v=2026.12.03-1"></script>
+<script src="js/astronomy.js?v=2026.12.03-1"></script>
+<script src="js/astronomy-tools.js?v=2026.12.03-1"></script>
+<script src="js/astronomy-templates.js?v=2026.12.03-1"></script>
+<script src="js/physics-templates.js?v=2026.12.03-1"></script>
+<script src="js/taxonomy.js?v=2026.12.03-1"></script>
+<script src="js/workbench.js?v=2026.12.03-1"></script>
 </body>
 </html>
